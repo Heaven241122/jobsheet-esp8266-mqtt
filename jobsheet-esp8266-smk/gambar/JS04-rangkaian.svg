@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="title-js04 desc-js04">
+  <title id="title-js04">Skema Rangkaian JS04 — Sensor Gerak Radar RCWL-0516</title>
+  <desc id="desc-js04">Rangkaian NodeMCU ESP8266 dengan modul radar RCWL-0516 (VIN ke VIN NodeMCU 5V USB, GND ke GND, OUT ke D6/GPIO12, 3V3 dan CDS tidak dihubungkan) serta LED indikator pada D7/GPIO13 melalui resistor 220 ohm.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.5; }
+      .header-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .header-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pcb { fill: #1E293B; stroke: #0F172A; stroke-width: 2; }
+      .shield { fill: #CBD5E1; stroke: #64748B; stroke-width: 1.5; }
+      .pcb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #F8FAFC; }
+      .pcb-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-dim { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-act { font-family: Consolas, 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .pin-pad-dim { fill: #475569; stroke: #94A3B8; stroke-width: 1; }
+      .breadboard { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.8; }
+      .bb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #64748B; letter-spacing: 0.5px; }
+      .comp-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .comp-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+      .wire-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.2px; font-weight: 700; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.3px; fill: #334155; }
+      .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #1E293B; }
+    </style>
+    <pattern id="bb-holes" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.6" fill="#E2E8F0"/>
+    </pattern>
+    <marker id="arrow-left" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 2 5 L 10 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-right" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="4" y="4" width="912" height="552" rx="14" class="bg"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="6" height="44" rx="3" fill="#16A34A"/>
+  <text x="36" y="36" class="header-title">Skema Rangkaian JS04 — Sensor Gerak Radar RCWL-0516</text>
+  <text x="36" y="56" class="header-sub">NodeMCU ESP8266 + Modul RCWL-0516 (VIN 5 V USB, OUT 3,3 V ke D6) + LED Indikator (D7 + 220 Ω)</text>
+
+  <!-- ==================== DISTANCE INDICATOR ==================== -->
+  <g id="distance-banner">
+    <line x1="258" y1="112" x2="584" y2="112" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#arrow-left)" marker-end="url(#arrow-right)"/>
+    <rect x="314" y="99" width="214" height="26" rx="13" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+    <text x="421" y="116" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#5B21B6">Jarak 10–20 cm dari antena WiFi</text>
+  </g>
+
+  <!-- ==================== SAFETY CALLOUT ==================== -->
+  <g id="rcwl-warning">
+    <rect x="276" y="138" width="290" height="98" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+    <text x="290" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#92400E">⚠️ Perhatian Pin Modul RCWL-0516:</text>
+    <text x="290" y="177" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#78350F">• VIN → VIN NodeMCU (±5 V USB), JANGAN ke 3V3.</text>
+    <text x="290" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">• Pin 3V3 RCWL = OUTPUT regulator (biarkan NC!)</text>
+    <text x="290" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#78350F">• Pin CDS = tidak dipakai (NC). OUT = 3,3 V aman.</text>
+    <text x="290" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#78350F">• Matikan radio WiFi di kode agar tidak false trigger.</text>
+  </g>
+
+  <!-- ==================== NODEMCU BOARD ==================== -->
+  <g id="nodemcu">
+    <rect x="88" y="88" width="164" height="346" rx="10" class="pcb"/>
+    <circle cx="98" cy="98" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="98" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="98" cy="424" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="424" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <!-- WiFi Antenna -->
+    <rect x="132" y="100" width="76" height="32" rx="3" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <path d="M 140 126 V 108 H 148 V 126 H 156 V 108 H 164 V 126 H 172 V 108 H 180 V 126 H 188 V 108 H 196 V 126" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- ESP-12E Shield -->
+    <rect x="132" y="135" width="76" height="72" rx="4" class="shield"/>
+    <text x="170" y="166" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">ESP-12E</text>
+    <text x="170" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">WiFi OFF</text>
+
+    <text x="170" y="246" text-anchor="middle" class="pcb-title">NodeMCU</text>
+    <text x="170" y="263" text-anchor="middle" class="pcb-sub">ESP8266</text>
+    <text x="170" y="278" text-anchor="middle" class="pcb-sub">GPIO = 3,3 V</text>
+
+    <rect x="154" y="330" width="32" height="34" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1"/>
+    <text x="170" y="350" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#94A3B8">USB IC</text>
+
+    <rect x="146" y="424" width="48" height="20" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+    <text x="170" y="438" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1E293B">USB 5V</text>
+
+    <!-- Left Pins (VIN active at bottom) -->
+    <g id="left-pins">
+      <circle cx="98" cy="122" r="4.5" class="pin-pad-dim"/><text x="108" y="126" class="pin-lbl-dim">A0</text>
+      <circle cx="98" cy="142" r="4.5" class="pin-pad-dim"/><text x="108" y="146" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="162" r="4.5" class="pin-pad-dim"/><text x="108" y="166" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="182" r="4.5" class="pin-pad-dim"/><text x="108" y="186" class="pin-lbl-dim">SD3</text>
+      <circle cx="98" cy="202" r="4.5" class="pin-pad-dim"/><text x="108" y="206" class="pin-lbl-dim">SD2</text>
+      <circle cx="98" cy="222" r="4.5" class="pin-pad-dim"/><text x="108" y="226" class="pin-lbl-dim">SD1</text>
+      <circle cx="98" cy="242" r="4.5" class="pin-pad-dim"/><text x="108" y="246" class="pin-lbl-dim">CMD</text>
+      <circle cx="98" cy="262" r="4.5" class="pin-pad-dim"/><text x="108" y="266" class="pin-lbl-dim">SDO</text>
+      <circle cx="98" cy="282" r="4.5" class="pin-pad-dim"/><text x="108" y="286" class="pin-lbl-dim">CLK</text>
+      <circle cx="98" cy="302" r="4.5" class="pin-pad-dim"/><text x="108" y="306" class="pin-lbl-dim">GND</text>
+      <circle cx="98" cy="322" r="4.5" class="pin-pad-dim"/><text x="108" y="326" class="pin-lbl-dim">3V3</text>
+      <circle cx="98" cy="342" r="4.5" class="pin-pad-dim"/><text x="108" y="346" class="pin-lbl-dim">EN</text>
+      <circle cx="98" cy="362" r="4.5" class="pin-pad-dim"/><text x="108" y="366" class="pin-lbl-dim">RST</text>
+      <circle cx="98" cy="382" r="4.5" class="pin-pad-dim"/><text x="108" y="386" class="pin-lbl-dim">GND</text>
+      <!-- Active VIN -->
+      <rect x="106" y="393" width="35" height="17" rx="4" fill="#DC2626"/>
+      <text x="123.5" y="405.5" text-anchor="middle" class="pin-lbl-act">VIN</text>
+      <circle cx="98" cy="402" r="5.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+
+    <!-- Right Pins (D6, D7, GND active) -->
+    <g id="right-pins">
+      <circle cx="242" cy="122" r="4.5" class="pin-pad-dim"/><text x="232" y="126" text-anchor="end" class="pin-lbl-dim">D0</text>
+      <circle cx="242" cy="142" r="4.5" class="pin-pad-dim"/><text x="232" y="146" text-anchor="end" class="pin-lbl-dim">D1</text>
+      <circle cx="242" cy="162" r="4.5" class="pin-pad-dim"/><text x="232" y="166" text-anchor="end" class="pin-lbl-dim">D2</text>
+      <circle cx="242" cy="182" r="4.5" class="pin-pad-dim"/><text x="232" y="186" text-anchor="end" class="pin-lbl-dim">D3</text>
+      <circle cx="242" cy="202" r="4.5" class="pin-pad-dim"/><text x="232" y="206" text-anchor="end" class="pin-lbl-dim">D4</text>
+      <circle cx="242" cy="222" r="4.5" class="pin-pad-dim"/><text x="232" y="226" text-anchor="end" class="pin-lbl-dim">3V3</text>
+      <circle cx="242" cy="242" r="4.5" class="pin-pad-dim"/><text x="232" y="246" text-anchor="end" class="pin-lbl-dim">GND</text>
+      <circle cx="242" cy="262" r="4.5" class="pin-pad-dim"/><text x="232" y="266" text-anchor="end" class="pin-lbl-dim">D5</text>
+
+      <!-- Active D6 (RCWL OUT) -->
+      <rect x="206" y="273" width="29" height="17" rx="4" fill="#16A34A"/>
+      <text x="220.5" y="285.5" text-anchor="middle" class="pin-lbl-act">D6</text>
+      <circle cx="242" cy="282" r="5.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+
+      <!-- Active D7 (LED) -->
+      <rect x="206" y="293" width="29" height="17" rx="4" fill="#EA580C"/>
+      <text x="220.5" y="305.5" text-anchor="middle" class="pin-lbl-act">D7</text>
+      <circle cx="242" cy="302" r="5.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="322" r="4.5" class="pin-pad-dim"/><text x="232" y="326" text-anchor="end" class="pin-lbl-dim">D8</text>
+      <circle cx="242" cy="342" r="4.5" class="pin-pad-dim"/><text x="232" y="346" text-anchor="end" class="pin-lbl-dim">RX</text>
+      <circle cx="242" cy="362" r="4.5" class="pin-pad-dim"/><text x="232" y="366" text-anchor="end" class="pin-lbl-dim">TX</text>
+
+      <!-- Active GND -->
+      <rect x="200" y="373" width="35" height="17" rx="4" fill="#111827" stroke="#64748B" stroke-width="1"/>
+      <text x="217.5" y="385.5" text-anchor="middle" class="pin-lbl-act">GND</text>
+      <circle cx="242" cy="382" r="5.5" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="402" r="4.5" class="pin-pad-dim"/><text x="232" y="406" text-anchor="end" class="pin-lbl-dim">3V3</text>
+    </g>
+  </g>
+
+  <!-- ==================== RCWL-0516 MODULE ==================== -->
+  <g id="rcwl-module">
+    <!-- Green Radar PCB -->
+    <rect x="592" y="88" width="296" height="130" rx="8" fill="#15803D" stroke="#14532D" stroke-width="2"/>
+
+    <!-- Microwave Antenna Trace Pattern -->
+    <rect x="608" y="100" width="104" height="74" rx="4" fill="#166534" stroke="#86EFAC" stroke-width="1"/>
+    <path d="M 622 158 V 114 H 640 V 158 H 658 V 114 H 676 V 158 H 694 V 114" fill="none" stroke="#FDE047" stroke-width="3" stroke-linejoin="round"/>
+    <text x="660" y="169" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#DCFCE7">Antena Radar 3,2 GHz</text>
+
+    <!-- IC & Module Label -->
+    <rect x="734" y="110" width="54" height="32" rx="3" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
+    <text x="761" y="129" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" fill="#E2E8F0">RCWL-9196</text>
+    <text x="802" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">RCWL-0516</text>
+    <text x="802" y="175" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#DCFCE7">Radar Microwave (4–28 V)</text>
+
+    <!-- 5 Header Pin Labels on PCB (Exact physical order: 3V3, GND, OUT, VIN, CDS) -->
+    <text x="632" y="206" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FCA5A5">3V3</text>
+    <text x="686" y="206" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#E2E8F0">GND</text>
+    <text x="740" y="206" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">OUT</text>
+    <text x="794" y="206" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FCA5A5">VIN</text>
+    <text x="848" y="206" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#CBD5E1">CDS</text>
+
+    <!-- 5 Solder Pads / Pins -->
+    <circle cx="632" cy="222" r="5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.2"/>
+    <circle cx="686" cy="222" r="5" fill="#111827" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="740" cy="222" r="5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="794" cy="222" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="848" cy="222" r="5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.2"/>
+
+    <!-- NC Marks on 3V3 and CDS -->
+    <g id="nc-marks">
+      <line x1="626" y1="232" x2="638" y2="244" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="638" y1="232" x2="626" y2="244" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="632" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626">NC</text>
+
+      <line x1="842" y1="232" x2="854" y2="244" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="854" y1="232" x2="842" y2="244" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="848" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748B">NC</text>
+    </g>
+  </g>
+
+  <!-- ==================== BREADBOARD (LED INDIKATOR) ==================== -->
+  <g id="breadboard">
+    <rect x="444" y="294" width="286" height="134" rx="11" class="breadboard"/>
+    <rect x="454" y="310" width="266" height="62" rx="6" fill="url(#bb-holes)" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="458" y="306" class="bb-title">BREADBOARD (LED INDIKATOR)</text>
+
+    <!-- Bottom GND Rail (-) -->
+    <rect x="454" y="376" width="266" height="32" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <line x1="464" y1="382" x2="708" y2="382" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="466" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">Rel GND (−)</text>
+  </g>
+
+  <!-- ==================== WIRES ==================== -->
+  <g id="wires" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- GND -> Breadboard GND Rail -> RCWL GND (Black) -->
+    <path d="M 248 382 H 686 V 227" stroke="#111827" stroke-width="4"/>
+
+    <!-- White halo where Green D6 crosses Black RCWL GND at (686, 268) -->
+    <path d="M 672 268 H 700" stroke="#F8FAFC" stroke-width="9"/>
+
+    <!-- D6 (GPIO12) -> RCWL OUT (Green) -->
+    <path d="M 248 282 H 274 V 268 H 740 V 227" stroke="#16A34A" stroke-width="4"/>
+
+    <!-- D7 (GPIO13) -> Resistor 220 Ohm (Orange) -->
+    <path d="M 248 302 H 274 V 338 H 468" stroke="#EA580C" stroke-width="4"/>
+    <!-- Resistor -> LED Anode -->
+    <path d="M 556 338 H 584" stroke="#EA580C" stroke-width="3.5"/>
+    <!-- LED Cathode -> GND Rail -->
+    <path d="M 636 338 H 652 V 382" stroke="#111827" stroke-width="3.5"/>
+
+    <!-- VIN NodeMCU (±5V USB) -> RCWL VIN (Red) -->
+    <path d="M 92 402 H 50 V 454 H 794 V 227" stroke="#DC2626" stroke-width="4"/>
+  </g>
+
+  <!-- Junction dots -->
+  <circle cx="652" cy="382" r="4.8" fill="#111827"/>
+  <circle cx="686" cy="382" r="4.8" fill="#111827"/>
+
+  <!-- ==================== LED + RESISTOR 220 OHM ==================== -->
+  <g id="led-circuit">
+    <!-- Resistor 220 Ohm -->
+    <text x="512" y="322" text-anchor="middle" class="comp-title">R: 220 Ω</text>
+    <line x1="468" y1="338" x2="484" y2="338" stroke="#64748B" stroke-width="3"/>
+    <line x1="540" y1="338" x2="556" y2="338" stroke="#64748B" stroke-width="3"/>
+    <rect x="484" y="328" width="56" height="20" rx="6" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>
+    <rect x="492" y="329" width="5" height="18" fill="#DC2626"/>
+    <rect x="502" y="329" width="5" height="18" fill="#DC2626"/>
+    <rect x="512" y="329" width="5" height="18" fill="#78350F"/>
+    <rect x="526" y="329" width="4" height="18" fill="#D97706"/>
+
+    <!-- LED Indikator -->
+    <text x="610" y="317" text-anchor="middle" class="comp-title">LED</text>
+    <line x1="584" y1="338" x2="594" y2="338" stroke="#64748B" stroke-width="3"/>
+    <line x1="626" y1="338" x2="636" y2="338" stroke="#64748B" stroke-width="3"/>
+    <circle cx="610" cy="338" r="16" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+    <circle cx="605" cy="332" r="4" fill="#FCA5A5" opacity="0.85"/>
+    <line x1="625" y1="328" x2="625" y2="348" stroke="#7F1D1D" stroke-width="2.8"/>
+    <text x="582" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#DC2626">+</text>
+    <text x="638" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">−</text>
+    <text x="610" y="366" text-anchor="middle" class="comp-sub">Anoda (+) · Katoda (−)</text>
+  </g>
+
+  <!-- ==================== WIRE LABELS ==================== -->
+  <g id="wire-labels">
+    <!-- D6 -> OUT -->
+    <rect x="332" y="255" width="194" height="26" rx="13" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="429" y="272" text-anchor="middle" class="wire-lbl" fill="#15803D">D6 (GPIO12) → OUT (3,3 V)</text>
+
+    <!-- D7 -> LED -->
+    <rect x="284" y="325" width="150" height="26" rx="13" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+    <text x="359" y="342" text-anchor="middle" class="wire-lbl" fill="#C2410C">D7 (GPIO13) → LED</text>
+
+    <!-- GND -->
+    <rect x="284" y="369" width="150" height="26" rx="13" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="359" y="386" text-anchor="middle" class="wire-lbl" fill="#111827">GND → GND (−)</text>
+
+    <!-- VIN -> VIN -->
+    <rect x="266" y="441" width="286" height="26" rx="13" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="409" y="458" text-anchor="middle" class="wire-lbl" fill="#B91C1C">VIN NodeMCU (±5 V USB) → VIN RCWL (4–28 V)</text>
+  </g>
+
+  <!-- ==================== LEGEND & NOTES ==================== -->
+  <g id="footer">
+    <rect x="20" y="476" width="880" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="38" y1="497" x2="66" y2="497" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+    <text x="74" y="501" class="legend-text">VIN (±5 V USB)</text>
+
+    <line x1="200" y1="497" x2="228" y2="497" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <text x="236" y="501" class="legend-text">GND (−)</text>
+
+    <line x1="322" y1="497" x2="350" y2="497" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+    <text x="358" y="501" class="legend-text">OUT Radar → D6 (3,3 V)</text>
+
+    <line x1="538" y1="497" x2="566" y2="497" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+    <text x="574" y="501" class="legend-text">LED Indikator ← D7</text>
+
+    <line x1="36" y1="512" x2="884" y2="512" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="38" y="532" class="note-text">💡 Tanpa buzzer (buzzer langsung ke GPIO melebihi batas 12 mA). Modul RCWL-0516 umumnya perlu disolder pin header; jauhkan dari benda logam.</text>
+  </g>
+</svg>
