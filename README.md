@@ -5,6 +5,7 @@ Kumpulan jobsheet praktikum ESP8266 (NodeMCU) untuk SMK.
 | Folder / File | Isi |
 |---|---|
 | [`Jobsheet_ESP8266_MQTT_NodeRED_Tailscale.md`](Jobsheet_ESP8266_MQTT_NodeRED_Tailscale.md) | ESP8266 + DHT11 → MQTT (Mosquitto) → Node-RED Dashboard, diakses lewat VPN Tailscale |
+| [`riset-iot-plc-omron/`](riset-iot-plc-omron/) | Riset IoT dengan PLC Omron (CP1E dkk.) bertarget latensi serendah mungkin: [laporan](riset-iot-plc-omron/Laporan_IoT_PLC_Omron_Zero_Latency.md) + catatan diskusi dan percobaan di `_catatan/` |
 | [`jobsheet-esp8266-smk/`](jobsheet-esp8266-smk/) | 12 jobsheet (berdasarkan ide proyek Random Nerd Tutorials), lengkap dengan gambar rangkaian dan versi PDF |
 
 ## Isi `jobsheet-esp8266-smk/`
