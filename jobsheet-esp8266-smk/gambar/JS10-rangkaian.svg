@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="title-js10 desc-js10">
+  <title id="title-js10">Skema Rangkaian JS10 — Jam Digital NTP di OLED</title>
+  <desc id="desc-js10">Rangkaian NodeMCU ESP8266 dengan modul OLED 0,96 inci SSD1306 I2C untuk menampilkan jam digital NTP WIB (VCC ke 3V3, GND ke GND, SCL ke D1/GPIO5, SDA ke D2/GPIO4).</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.5; }
+      .header-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .header-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pcb { fill: #1E293B; stroke: #0F172A; stroke-width: 2; }
+      .shield { fill: #CBD5E1; stroke: #64748B; stroke-width: 1.5; }
+      .pcb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #F8FAFC; }
+      .pcb-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-dim { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-act { font-family: Consolas, 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .pin-pad-dim { fill: #475569; stroke: #94A3B8; stroke-width: 1; }
+      .breadboard { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.8; }
+      .bb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #64748B; letter-spacing: 0.5px; }
+      .wire-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.3px; fill: #334155; }
+      .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #1E293B; }
+    </style>
+    <pattern id="bb-holes" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.6" fill="#E2E8F0"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="4" y="4" width="912" height="552" rx="14" class="bg"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="6" height="44" rx="3" fill="#2563EB"/>
+  <text x="36" y="36" class="header-title">Skema Rangkaian JS10 — Jam Digital NTP di OLED</text>
+  <text x="36" y="56" class="header-sub">NodeMCU ESP8266 (WiFi + NTP) + Modul OLED 0,96&quot; SSD1306 I2C (Sama dengan JS03: D1 = SCL, D2 = SDA)</text>
+
+  <!-- ==================== NODEMCU BOARD ==================== -->
+  <g id="nodemcu">
+    <rect x="88" y="88" width="164" height="346" rx="10" class="pcb"/>
+    <circle cx="98" cy="98" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="98" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="98" cy="424" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="424" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <!-- WiFi Antenna -->
+    <rect x="132" y="100" width="76" height="32" rx="3" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <path d="M 140 126 V 108 H 148 V 126 H 156 V 108 H 164 V 126 H 172 V 108 H 180 V 126 H 188 V 108 H 196 V 126" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- ESP-12E Shield -->
+    <rect x="132" y="135" width="76" height="72" rx="4" class="shield"/>
+    <text x="170" y="166" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">ESP-12E</text>
+    <text x="170" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">WiFi + NTP</text>
+
+    <text x="170" y="246" text-anchor="middle" class="pcb-title">NodeMCU</text>
+    <text x="170" y="263" text-anchor="middle" class="pcb-sub">ESP8266</text>
+    <text x="170" y="278" text-anchor="middle" class="pcb-sub">GPIO = 3,3 V</text>
+
+    <rect x="154" y="330" width="32" height="34" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1"/>
+    <text x="170" y="350" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#94A3B8">USB IC</text>
+
+    <rect x="146" y="424" width="48" height="20" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+    <text x="170" y="438" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1E293B">USB 5V</text>
+
+    <!-- Left Pins (unused) -->
+    <g id="left-pins">
+      <circle cx="98" cy="122" r="4.5" class="pin-pad-dim"/><text x="108" y="126" class="pin-lbl-dim">A0</text>
+      <circle cx="98" cy="142" r="4.5" class="pin-pad-dim"/><text x="108" y="146" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="162" r="4.5" class="pin-pad-dim"/><text x="108" y="166" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="182" r="4.5" class="pin-pad-dim"/><text x="108" y="186" class="pin-lbl-dim">SD3</text>
+      <circle cx="98" cy="202" r="4.5" class="pin-pad-dim"/><text x="108" y="206" class="pin-lbl-dim">SD2</text>
+      <circle cx="98" cy="222" r="4.5" class="pin-pad-dim"/><text x="108" y="226" class="pin-lbl-dim">SD1</text>
+      <circle cx="98" cy="242" r="4.5" class="pin-pad-dim"/><text x="108" y="246" class="pin-lbl-dim">CMD</text>
+      <circle cx="98" cy="262" r="4.5" class="pin-pad-dim"/><text x="108" y="266" class="pin-lbl-dim">SDO</text>
+      <circle cx="98" cy="282" r="4.5" class="pin-pad-dim"/><text x="108" y="286" class="pin-lbl-dim">CLK</text>
+      <circle cx="98" cy="302" r="4.5" class="pin-pad-dim"/><text x="108" y="306" class="pin-lbl-dim">GND</text>
+      <circle cx="98" cy="322" r="4.5" class="pin-pad-dim"/><text x="108" y="326" class="pin-lbl-dim">3V3</text>
+      <circle cx="98" cy="342" r="4.5" class="pin-pad-dim"/><text x="108" y="346" class="pin-lbl-dim">EN</text>
+      <circle cx="98" cy="362" r="4.5" class="pin-pad-dim"/><text x="108" y="366" class="pin-lbl-dim">RST</text>
+      <circle cx="98" cy="382" r="4.5" class="pin-pad-dim"/><text x="108" y="386" class="pin-lbl-dim">GND</text>
+      <circle cx="98" cy="402" r="4.5" class="pin-pad-dim"/><text x="108" y="406" class="pin-lbl-dim">VIN</text>
+    </g>
+
+    <!-- Right Pins (D1, D2, 3V3, GND active) -->
+    <g id="right-pins">
+      <circle cx="242" cy="122" r="4.5" class="pin-pad-dim"/><text x="232" y="126" text-anchor="end" class="pin-lbl-dim">D0</text>
+      <!-- Active D1 (SCL) -->
+      <rect x="206" y="133" width="29" height="17" rx="4" fill="#2563EB"/>
+      <text x="220.5" y="145.5" text-anchor="middle" class="pin-lbl-act">D1</text>
+      <circle cx="242" cy="142" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Active D2 (SDA) -->
+      <rect x="206" y="153" width="29" height="17" rx="4" fill="#16A34A"/>
+      <text x="220.5" y="165.5" text-anchor="middle" class="pin-lbl-act">D2</text>
+      <circle cx="242" cy="162" r="5.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="182" r="4.5" class="pin-pad-dim"/><text x="232" y="186" text-anchor="end" class="pin-lbl-dim">D3</text>
+      <circle cx="242" cy="202" r="4.5" class="pin-pad-dim"/><text x="232" y="206" text-anchor="end" class="pin-lbl-dim">D4</text>
+
+      <!-- Active 3V3 -->
+      <rect x="200" y="213" width="35" height="17" rx="4" fill="#DC2626"/>
+      <text x="217.5" y="225.5" text-anchor="middle" class="pin-lbl-act">3V3</text>
+      <circle cx="242" cy="222" r="5.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Active GND -->
+      <rect x="200" y="233" width="35" height="17" rx="4" fill="#111827" stroke="#64748B" stroke-width="1"/>
+      <text x="217.5" y="245.5" text-anchor="middle" class="pin-lbl-act">GND</text>
+      <circle cx="242" cy="242" r="5.5" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="262" r="4.5" class="pin-pad-dim"/><text x="232" y="266" text-anchor="end" class="pin-lbl-dim">D5</text>
+      <circle cx="242" cy="282" r="4.5" class="pin-pad-dim"/><text x="232" y="286" text-anchor="end" class="pin-lbl-dim">D6</text>
+      <circle cx="242" cy="302" r="4.5" class="pin-pad-dim"/><text x="232" y="306" text-anchor="end" class="pin-lbl-dim">D7</text>
+      <circle cx="242" cy="322" r="4.5" class="pin-pad-dim"/><text x="232" y="326" text-anchor="end" class="pin-lbl-dim">D8</text>
+      <circle cx="242" cy="342" r="4.5" class="pin-pad-dim"/><text x="232" y="346" text-anchor="end" class="pin-lbl-dim">RX</text>
+      <circle cx="242" cy="362" r="4.5" class="pin-pad-dim"/><text x="232" y="366" text-anchor="end" class="pin-lbl-dim">TX</text>
+      <circle cx="242" cy="382" r="4.5" class="pin-pad-dim"/><text x="232" y="386" text-anchor="end" class="pin-lbl-dim">GND</text>
+      <circle cx="242" cy="402" r="4.5" class="pin-pad-dim"/><text x="232" y="406" text-anchor="end" class="pin-lbl-dim">3V3</text>
+    </g>
+  </g>
+
+  <!-- ==================== BREADBOARD & OLED MODULE ==================== -->
+  <g id="breadboard">
+    <rect x="514" y="88" width="378" height="346" rx="12" class="breadboard"/>
+    <rect x="526" y="108" width="354" height="314" rx="6" fill="url(#bb-holes)" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="530" y="103" class="bb-title">BREADBOARD &amp; MODUL OLED (JAM NTP)</text>
+
+    <!-- OLED 0.96" I2C Module PCB -->
+    <g id="oled-module">
+      <rect x="572" y="256" width="264" height="156" rx="8" fill="#1E40AF" stroke="#1E3A8A" stroke-width="2"/>
+      <!-- 4 Corner Mounting Holes -->
+      <circle cx="584" cy="268" r="5" fill="#F8FAFC" stroke="#F59E0B" stroke-width="1.8"/>
+      <circle cx="824" cy="268" r="5" fill="#F8FAFC" stroke="#F59E0B" stroke-width="1.8"/>
+      <circle cx="584" cy="400" r="5" fill="#F8FAFC" stroke="#F59E0B" stroke-width="1.8"/>
+      <circle cx="824" cy="400" r="5" fill="#F8FAFC" stroke="#F59E0B" stroke-width="1.8"/>
+
+      <!-- 4-Pin Header at Top Edge -->
+      <rect x="612" y="246" width="184" height="16" rx="3" fill="#0F172A"/>
+      <circle cx="635" cy="254" r="4.5" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+      <circle cx="681" cy="254" r="4.5" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+      <circle cx="727" cy="254" r="4.5" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+      <circle cx="773" cy="254" r="4.5" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"/>
+
+      <!-- Pin Labels on OLED PCB -->
+      <text x="635" y="276" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#E2E8F0">GND</text>
+      <text x="681" y="276" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FCA5A5">VCC</text>
+      <text x="727" y="276" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#93C5FD">SCL</text>
+      <text x="773" y="276" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">SDA</text>
+
+      <!-- OLED Glass Screen (NTP Clock Preview) -->
+      <rect x="596" y="284" width="216" height="106" rx="4" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+      <!-- Top yellow band -->
+      <text x="608" y="306" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#FACC15">Minggu</text>
+      <text x="800" y="306" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#FACC15">WIB</text>
+      <line x1="604" y1="314" x2="804" y2="314" stroke="#334155" stroke-width="1"/>
+      <!-- Main digital clock HH:MM:SS -->
+      <text x="704" y="352" text-anchor="middle" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#38BDF8">07:15:42</text>
+      <!-- Date line -->
+      <text x="704" y="378" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#7DD3FC">20/12/2026</text>
+
+      <!-- Module Footer Label -->
+      <text x="704" y="405" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#DBEAFE">OLED 0,96&quot; SSD1306 · NTP: pool.ntp.org</text>
+    </g>
+  </g>
+
+  <!-- ==================== WIRES ==================== -->
+  <g id="wires" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- D1 (GPIO5) -> SCL (Blue) -->
+    <path d="M 248 142 H 272 V 118 H 727 V 250" stroke="#2563EB" stroke-width="4"/>
+
+    <!-- White halo where Green wire crosses Blue drop at (727, 158) -->
+    <path d="M 712 158 H 742" stroke="#FFFFFF" stroke-width="9"/>
+
+    <!-- D2 (GPIO4) -> SDA (Green) -->
+    <path d="M 248 162 H 284 V 158 H 773 V 250" stroke="#16A34A" stroke-width="4"/>
+
+    <!-- 3V3 -> VCC (Red) -->
+    <path d="M 248 222 H 272 V 198 H 681 V 250" stroke="#DC2626" stroke-width="4"/>
+
+    <!-- GND -> GND (Black) -->
+    <path d="M 248 242 H 272 V 238 H 635 V 250" stroke="#111827" stroke-width="4"/>
+  </g>
+
+  <!-- Connection dots -->
+  <circle cx="635" cy="254" r="4.5" fill="#111827"/>
+  <circle cx="681" cy="254" r="4.5" fill="#DC2626"/>
+  <circle cx="727" cy="254" r="4.5" fill="#2563EB"/>
+  <circle cx="773" cy="254" r="4.5" fill="#16A34A"/>
+
+  <!-- ==================== WIRE LABELS ==================== -->
+  <g id="wire-labels">
+    <rect x="302" y="105" width="176" height="26" rx="13" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="390" y="122" text-anchor="middle" class="wire-lbl" fill="#1D4ED8">D1 (GPIO5) → SCL</text>
+
+    <rect x="302" y="145" width="176" height="26" rx="13" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="390" y="162" text-anchor="middle" class="wire-lbl" fill="#15803D">D2 (GPIO4) → SDA</text>
+
+    <rect x="302" y="185" width="176" height="26" rx="13" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="390" y="202" text-anchor="middle" class="wire-lbl" fill="#B91C1C">3V3 → VCC (+)</text>
+
+    <rect x="302" y="225" width="176" height="26" rx="13" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="390" y="242" text-anchor="middle" class="wire-lbl" fill="#111827">GND → GND (−)</text>
+  </g>
+
+  <!-- ==================== PIN ORDER & NTP CALLOUT ==================== -->
+  <g id="pin-order-warning">
+    <rect x="278" y="282" width="218" height="148" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+    <text x="387" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#92400E">⚠️ Ikuti Label Pin di PCB!</text>
+    <text x="387" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#78350F">Modul OLED punya 2 urutan pin:</text>
+
+    <rect x="286" y="331" width="202" height="22" rx="5" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+    <text x="387" y="346" text-anchor="middle" font-family="Consolas, monospace" font-size="9.6" font-weight="700" fill="#1E293B">GND·VCC·SCL·SDA / VCC·GND·SCL·SDA</text>
+
+    <rect x="286" y="362" width="202" height="58" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <text x="387" y="379" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1D4ED8">Zona Waktu Indonesia (POSIX)</text>
+    <text x="387" y="395" text-anchor="middle" font-family="Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E3A8A">WIB-7 · WITA-8 · WIT-9</text>
+    <text x="387" y="411" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#475569">Perlu WiFi 2,4 GHz + internet</text>
+  </g>
+
+  <!-- ==================== LEGEND & NOTES ==================== -->
+  <g id="footer">
+    <rect x="20" y="468" width="880" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="38" y1="490" x2="66" y2="490" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+    <text x="74" y="494" class="legend-text">VCC (3V3)</text>
+
+    <line x1="176" y1="490" x2="204" y2="490" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <text x="212" y="494" class="legend-text">GND (−)</text>
+
+    <line x1="306" y1="490" x2="334" y2="490" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+    <text x="342" y="494" class="legend-text">SCL (D1 / GPIO5)</text>
+
+    <line x1="486" y1="490" x2="514" y2="490" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+    <text x="522" y="494" class="legend-text">SDA (D2 / GPIO4)</text>
+
+    <line x1="36" y1="506" x2="884" y2="506" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="38" y="527" class="note-text">💡 Koneksi kabel sama persis dengan JS03 (alamat I2C umumnya 0x3C). Bila sinkron NTP gagal di WiFi sekolah (UDP 123 diblokir), uji memakai hotspot HP.</text>
+  </g>
+</svg>

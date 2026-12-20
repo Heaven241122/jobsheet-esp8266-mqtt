@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="title-js08 desc-js08">
+  <title id="title-js08">Skema Rangkaian JS08 — Sensor Jarak Ultrasonik HC-SR04</title>
+  <desc id="desc-js08">Rangkaian NodeMCU ESP8266 dengan sensor ultrasonik HC-SR04 5V: VCC ke VIN, GND ke GND, TRIG ke D5/GPIO14, dan ECHO melalui pembagi tegangan 1 kiloohm dan 2 kiloohm ke D6/GPIO12 agar tegangan turun menjadi sekitar 3,3 volt.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.5; }
+      .header-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .header-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pcb { fill: #1E293B; stroke: #0F172A; stroke-width: 2; }
+      .shield { fill: #CBD5E1; stroke: #64748B; stroke-width: 1.5; }
+      .pcb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #F8FAFC; }
+      .pcb-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-dim { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-act { font-family: Consolas, 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .pin-pad-dim { fill: #475569; stroke: #94A3B8; stroke-width: 1; }
+      .breadboard { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.8; }
+      .bb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #64748B; letter-spacing: 0.5px; }
+      .comp-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .comp-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.2px; fill: #475569; }
+      .wire-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.2px; font-weight: 700; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.3px; fill: #334155; }
+      .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #1E293B; }
+    </style>
+    <pattern id="bb-holes" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.6" fill="#E2E8F0"/>
+    </pattern>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#475569"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="4" y="4" width="912" height="552" rx="14" class="bg"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="6" height="44" rx="3" fill="#0284C7"/>
+  <text x="36" y="36" class="header-title">Skema Rangkaian JS08 — Sensor Jarak Ultrasonik HC-SR04</text>
+  <text x="36" y="56" class="header-sub">NodeMCU ESP8266 + HC-SR04 (VIN 5 V) + Pembagi Tegangan ECHO 1 kΩ &amp; 2 kΩ (5 V → 3,3 V ke D6)</text>
+
+  <!-- ==================== NODEMCU BOARD ==================== -->
+  <g id="nodemcu">
+    <rect x="88" y="94" width="164" height="346" rx="10" class="pcb"/>
+    <circle cx="98" cy="104" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="104" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="98" cy="430" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="430" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <!-- WiFi Antenna -->
+    <rect x="132" y="106" width="76" height="32" rx="3" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <path d="M 140 132 V 114 H 148 V 132 H 156 V 114 H 164 V 132 H 172 V 114 H 180 V 132 H 188 V 114 H 196 V 132" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- ESP-12E Shield -->
+    <rect x="132" y="141" width="76" height="72" rx="4" class="shield"/>
+    <text x="170" y="172" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">ESP-12E</text>
+    <text x="170" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">GPIO = 3,3 V</text>
+
+    <text x="170" y="252" text-anchor="middle" class="pcb-title">NodeMCU</text>
+    <text x="170" y="269" text-anchor="middle" class="pcb-sub">ESP8266</text>
+    <text x="170" y="284" text-anchor="middle" class="pcb-sub">Tidak tahan 5 V!</text>
+
+    <rect x="154" y="336" width="32" height="34" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1"/>
+    <text x="170" y="356" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#94A3B8">USB IC</text>
+
+    <rect x="146" y="430" width="48" height="20" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+    <text x="170" y="444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1E293B">USB 5V</text>
+
+    <!-- Left Pins (VIN active at bottom) -->
+    <g id="left-pins">
+      <circle cx="98" cy="128" r="4.5" class="pin-pad-dim"/><text x="108" y="132" class="pin-lbl-dim">A0</text>
+      <circle cx="98" cy="148" r="4.5" class="pin-pad-dim"/><text x="108" y="152" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="168" r="4.5" class="pin-pad-dim"/><text x="108" y="172" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="188" r="4.5" class="pin-pad-dim"/><text x="108" y="192" class="pin-lbl-dim">SD3</text>
+      <circle cx="98" cy="208" r="4.5" class="pin-pad-dim"/><text x="108" y="212" class="pin-lbl-dim">SD2</text>
+      <circle cx="98" cy="228" r="4.5" class="pin-pad-dim"/><text x="108" y="232" class="pin-lbl-dim">SD1</text>
+      <circle cx="98" cy="248" r="4.5" class="pin-pad-dim"/><text x="108" y="252" class="pin-lbl-dim">CMD</text>
+      <circle cx="98" cy="268" r="4.5" class="pin-pad-dim"/><text x="108" y="272" class="pin-lbl-dim">SDO</text>
+      <circle cx="98" cy="288" r="4.5" class="pin-pad-dim"/><text x="108" y="292" class="pin-lbl-dim">CLK</text>
+      <circle cx="98" cy="308" r="4.5" class="pin-pad-dim"/><text x="108" y="312" class="pin-lbl-dim">GND</text>
+      <circle cx="98" cy="328" r="4.5" class="pin-pad-dim"/><text x="108" y="332" class="pin-lbl-dim">3V3</text>
+      <circle cx="98" cy="348" r="4.5" class="pin-pad-dim"/><text x="108" y="352" class="pin-lbl-dim">EN</text>
+      <circle cx="98" cy="368" r="4.5" class="pin-pad-dim"/><text x="108" y="372" class="pin-lbl-dim">RST</text>
+      <circle cx="98" cy="388" r="4.5" class="pin-pad-dim"/><text x="108" y="392" class="pin-lbl-dim">GND</text>
+      <!-- Active VIN -->
+      <rect x="106" y="399" width="35" height="17" rx="4" fill="#DC2626"/>
+      <text x="123.5" y="411.5" text-anchor="middle" class="pin-lbl-act">VIN</text>
+      <circle cx="98" cy="408" r="5.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+
+    <!-- Right Pins (D5, D6, GND active) -->
+    <g id="right-pins">
+      <circle cx="242" cy="128" r="4.5" class="pin-pad-dim"/><text x="232" y="132" text-anchor="end" class="pin-lbl-dim">D0</text>
+      <circle cx="242" cy="148" r="4.5" class="pin-pad-dim"/><text x="232" y="152" text-anchor="end" class="pin-lbl-dim">D1</text>
+      <circle cx="242" cy="168" r="4.5" class="pin-pad-dim"/><text x="232" y="172" text-anchor="end" class="pin-lbl-dim">D2</text>
+      <circle cx="242" cy="188" r="4.5" class="pin-pad-dim"/><text x="232" y="192" text-anchor="end" class="pin-lbl-dim">D3</text>
+      <circle cx="242" cy="208" r="4.5" class="pin-pad-dim"/><text x="232" y="212" text-anchor="end" class="pin-lbl-dim">D4</text>
+      <circle cx="242" cy="228" r="4.5" class="pin-pad-dim"/><text x="232" y="232" text-anchor="end" class="pin-lbl-dim">3V3</text>
+      <circle cx="242" cy="248" r="4.5" class="pin-pad-dim"/><text x="232" y="252" text-anchor="end" class="pin-lbl-dim">GND</text>
+
+      <!-- Active D5 (TRIG) -->
+      <rect x="206" y="259" width="29" height="17" rx="4" fill="#2563EB"/>
+      <text x="220.5" y="271.5" text-anchor="middle" class="pin-lbl-act">D5</text>
+      <circle cx="242" cy="268" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+
+      <!-- Active D6 (ECHO 3.3V) -->
+      <rect x="206" y="279" width="29" height="17" rx="4" fill="#16A34A"/>
+      <text x="220.5" y="291.5" text-anchor="middle" class="pin-lbl-act">D6</text>
+      <circle cx="242" cy="288" r="5.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="308" r="4.5" class="pin-pad-dim"/><text x="232" y="312" text-anchor="end" class="pin-lbl-dim">D7</text>
+      <circle cx="242" cy="328" r="4.5" class="pin-pad-dim"/><text x="232" y="332" text-anchor="end" class="pin-lbl-dim">D8</text>
+      <circle cx="242" cy="348" r="4.5" class="pin-pad-dim"/><text x="232" y="352" text-anchor="end" class="pin-lbl-dim">RX</text>
+      <circle cx="242" cy="368" r="4.5" class="pin-pad-dim"/><text x="232" y="372" text-anchor="end" class="pin-lbl-dim">TX</text>
+
+      <!-- Active GND -->
+      <rect x="200" y="379" width="35" height="17" rx="4" fill="#111827" stroke="#64748B" stroke-width="1"/>
+      <text x="217.5" y="391.5" text-anchor="middle" class="pin-lbl-act">GND</text>
+      <circle cx="242" cy="388" r="5.5" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="408" r="4.5" class="pin-pad-dim"/><text x="232" y="412" text-anchor="end" class="pin-lbl-dim">3V3</text>
+    </g>
+  </g>
+
+  <!-- ==================== HC-SR04 MODULE ==================== -->
+  <g id="hcsr04-module">
+    <!-- Blue PCB -->
+    <rect x="576" y="88" width="296" height="106" rx="8" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/>
+    <!-- 4 Corner Mounting Holes -->
+    <circle cx="586" cy="98" r="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+    <circle cx="862" cy="98" r="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+    <circle cx="586" cy="184" r="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+    <circle cx="862" cy="184" r="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+
+    <!-- Left Ultrasonic Transducer (T - Transmitter) -->
+    <circle cx="642" cy="134" r="33" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2"/>
+    <circle cx="642" cy="134" r="25" fill="url(#mesh)" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="602" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#DBEAFE">T</text>
+
+    <!-- Right Ultrasonic Transducer (R - Receiver) -->
+    <circle cx="806" cy="134" r="33" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2"/>
+    <circle cx="806" cy="134" r="25" fill="url(#mesh)" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="844" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#DBEAFE">R</text>
+
+    <!-- Crystal Oscillator & Label -->
+    <rect x="706" y="100" width="36" height="14" rx="7" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+    <text x="724" y="138" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">HC-SR04</text>
+    <text x="724" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#BFDBFE">Ultrasonik 5 V</text>
+
+    <!-- 4 Header Pin Labels (VCC, TRIG, ECHO, GND) -->
+    <text x="640" y="186" text-anchor="middle" font-family="Consolas, monospace" font-size="10.2" font-weight="700" fill="#FCA5A5">VCC</text>
+    <text x="696" y="186" text-anchor="middle" font-family="Consolas, monospace" font-size="10.2" font-weight="700" fill="#93C5FD">TRIG</text>
+    <text x="752" y="186" text-anchor="middle" font-family="Consolas, monospace" font-size="10.2" font-weight="700" fill="#FDE047">ECHO</text>
+    <text x="808" y="186" text-anchor="middle" font-family="Consolas, monospace" font-size="10.2" font-weight="700" fill="#E2E8F0">GND</text>
+
+    <!-- 4 Header Pins -->
+    <circle cx="640" cy="196" r="4.8" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="696" cy="196" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="752" cy="196" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="808" cy="196" r="4.8" fill="#111827" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+
+  <!-- ==================== BREADBOARD (PEMBAGI TEGANGAN 1k / 2k) ==================== -->
+  <g id="breadboard">
+    <rect x="492" y="232" width="396" height="208" rx="12" class="breadboard"/>
+    <rect x="504" y="252" width="372" height="118" rx="6" fill="url(#bb-holes)" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="508" y="247" class="bb-title">BREADBOARD — PEMBAGI TEGANGAN (5 V → 3,3 V)</text>
+
+    <!-- Bottom GND Rail (-) -->
+    <rect x="504" y="376" width="372" height="32" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <line x1="516" y1="388" x2="862" y2="388" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="518" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">Rel GND (−)</text>
+    <text x="858" y="384" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2563EB">−</text>
+  </g>
+
+  <!-- ==================== WARNING / FORMULA BOX (LEFT MIDDLE) ==================== -->
+  <g id="divider-formula">
+    <rect x="272" y="104" width="204" height="106" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+    <text x="374" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">⚠️ Wajib Pembagi Tegangan!</text>
+    <text x="374" y="141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#78350F">ECHO HC-SR04 keluar 5 V,</text>
+    <text x="374" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#B91C1C">GPIO ESP8266 maks 3,3 V.</text>
+    <rect x="282" y="166" width="184" height="34" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+    <text x="374" y="181" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#15803D">5V × 2k / (1k + 2k) = 3,33 V</text>
+    <text x="374" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">2 kΩ boleh diganti 2× 1 kΩ seri</text>
+  </g>
+
+  <!-- ==================== WIRES (ZERO CROSSINGS) ==================== -->
+  <g id="wires" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- VIN (5V USB) -> Top around NodeMCU -> HC-SR04 VCC (Red) -->
+    <path d="M 92 408 H 48 V 76 H 542 V 210 H 640 V 201" stroke="#DC2626" stroke-width="4"/>
+
+    <!-- D5 (GPIO14) -> HC-SR04 TRIG (Blue) -->
+    <path d="M 248 268 H 268 V 236 H 474 V 222 H 696 V 201" stroke="#2563EB" stroke-width="4"/>
+
+    <!-- HC-SR04 ECHO (5V) -> R1 1k (Amber/Gold warning 5V) -->
+    <path d="M 752 201 V 296 H 724" stroke="#D97706" stroke-width="4"/>
+
+    <!-- Simpul 3.3V (between R1 & R2) -> D6 (GPIO12) (Green 3.3V safe) -->
+    <path d="M 642 296 H 268 V 288 H 248" stroke="#16A34A" stroke-width="4"/>
+
+    <!-- Simpul 3.3V -> R2 2k -> GND Rail -->
+    <path d="M 612 296 V 310" stroke="#16A34A" stroke-width="3.5"/>
+    <path d="M 612 372 V 388" stroke="#111827" stroke-width="3.5"/>
+
+    <!-- HC-SR04 GND -> Breadboard GND Rail (Black) -->
+    <path d="M 808 201 V 388" stroke="#111827" stroke-width="4"/>
+
+    <!-- NodeMCU GND -> Breadboard GND Rail (Black) -->
+    <path d="M 248 388 H 516" stroke="#111827" stroke-width="4"/>
+  </g>
+
+  <!-- Junction Dots -->
+  <circle cx="612" cy="296" r="5.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="612" cy="388" r="5" fill="#111827"/>
+  <circle cx="808" cy="388" r="5" fill="#111827"/>
+
+  <!-- ==================== VOLTAGE DIVIDER RESISTORS (1k & 2k) ==================== -->
+  <!-- R1: 1 kOhm (Brown, Black, Red, Gold) horizontal -->
+  <g id="resistor-1k">
+    <text x="683" y="276" text-anchor="middle" class="comp-title">R1: 1 kΩ</text>
+    <line x1="642" y1="296" x2="654" y2="296" stroke="#64748B" stroke-width="3"/>
+    <line x1="712" y1="296" x2="724" y2="296" stroke="#64748B" stroke-width="3"/>
+    <rect x="654" y="285" width="58" height="22" rx="7" fill="#FDE68A" stroke="#B45309" stroke-width="1.8"/>
+    <rect x="662" y="286" width="5.5" height="20" fill="#78350F"/>
+    <rect x="673" y="286" width="5.5" height="20" fill="#111827"/>
+    <rect x="684" y="286" width="5.5" height="20" fill="#DC2626"/>
+    <rect x="699" y="286" width="4.5" height="20" fill="#D97706"/>
+    <!-- 5V badge near ECHO entry -->
+    <rect x="734" y="256" width="40" height="18" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+    <text x="754" y="268.5" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#B45309">5 V</text>
+  </g>
+
+  <!-- R2: 2 kOhm (Red, Black, Red, Gold) vertical -->
+  <g id="resistor-2k">
+    <line x1="612" y1="308" x2="612" y2="316" stroke="#64748B" stroke-width="3"/>
+    <line x1="612" y1="364" x2="612" y2="372" stroke="#64748B" stroke-width="3"/>
+    <rect x="601" y="316" width="22" height="48" rx="7" fill="#FDE68A" stroke="#B45309" stroke-width="1.8"/>
+    <rect x="602" y="323" width="20" height="5" fill="#DC2626"/>
+    <rect x="602" y="332" width="20" height="5" fill="#111827"/>
+    <rect x="602" y="341" width="20" height="5" fill="#DC2626"/>
+    <rect x="602" y="353" width="20" height="4.5" fill="#D97706"/>
+
+    <text x="632" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">R2: 2 kΩ</text>
+    <text x="632" y="353" class="comp-sub">(atau 2× 1 kΩ seri)</text>
+
+    <!-- 3.3V Node Callout -->
+    <rect x="520" y="266" width="80" height="20" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/>
+    <text x="560" y="279.5" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#15803D">≈ 3,3 V</text>
+  </g>
+
+  <!-- ==================== WIRE LABELS ==================== -->
+  <g id="wire-labels">
+    <!-- VIN -> VCC (Top) -->
+    <rect x="272" y="64" width="218" height="24" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="381" y="80" text-anchor="middle" class="wire-lbl" fill="#B91C1C">VIN (±5 V USB) → VCC HC-SR04</text>
+
+    <!-- D5 -> TRIG -->
+    <rect x="284" y="223" width="176" height="26" rx="13" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="372" y="240" text-anchor="middle" class="wire-lbl" fill="#1D4ED8">D5 (GPIO14) → TRIG</text>
+
+    <!-- D6 <- ECHO 3.3V -->
+    <rect x="276" y="283" width="194" height="26" rx="13" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="373" y="300" text-anchor="middle" class="wire-lbl" fill="#15803D">D6 (GPIO12) ← ECHO (3,3 V)</text>
+
+    <!-- GND -->
+    <rect x="292" y="375" width="166" height="26" rx="13" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="375" y="392" text-anchor="middle" class="wire-lbl" fill="#111827">GND → Rel GND (−)</text>
+  </g>
+
+  <!-- ==================== LEGEND & NOTES ==================== -->
+  <g id="footer">
+    <rect x="20" y="468" width="880" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="38" y1="490" x2="66" y2="490" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+    <text x="74" y="494" class="legend-text">VIN (5 V)</text>
+
+    <line x1="164" y1="490" x2="192" y2="490" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+    <text x="200" y="494" class="legend-text">TRIG (D5)</text>
+
+    <line x1="296" y1="490" x2="324" y2="490" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+    <text x="332" y="494" class="legend-text">ECHO 5 V (sebelum R1)</text>
+
+    <line x1="510" y1="490" x2="538" y2="490" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+    <text x="546" y="494" class="legend-text">ECHO 3,3 V (ke D6)</text>
+
+    <line x1="704" y1="490" x2="732" y2="490" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <text x="740" y="494" class="legend-text">GND (−)</text>
+
+    <line x1="36" y1="506" x2="884" y2="506" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="38" y="527" class="note-text">⚠️ Jangan sambung ECHO langsung ke D6 tanpa pembagi tegangan 1 kΩ &amp; 2 kΩ! Pada NodeMCU v3 LoLin, gunakan pin VU bila VIN tidak mengeluarkan 5 V USB.</text>
+  </g>
+</svg>

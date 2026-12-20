@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="title-js12 desc-js12">
+  <title id="title-js12">Skema Rangkaian JS12 — Hemat Daya dengan Deep Sleep</title>
+  <desc id="desc-js12">Rangkaian NodeMCU ESP8266 untuk mode Deep Sleep dengan kabel jumper khusus dari pin D0 (GPIO16) ke pin RST untuk membangunkan chip, serta LED indikator pada D1 (GPIO5) melalui resistor 220 ohm.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.5; }
+      .header-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .header-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pcb { fill: #1E293B; stroke: #0F172A; stroke-width: 2; }
+      .shield { fill: #CBD5E1; stroke: #64748B; stroke-width: 1.5; }
+      .pcb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #F8FAFC; }
+      .pcb-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-dim { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; fill: #94A3B8; }
+      .pin-lbl-act { font-family: Consolas, 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .pin-pad-dim { fill: #475569; stroke: #94A3B8; stroke-width: 1; }
+      .breadboard { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.8; }
+      .bb-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #64748B; letter-spacing: 0.5px; }
+      .comp-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .comp-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .wire-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.3px; fill: #334155; }
+      .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #1E293B; }
+    </style>
+    <pattern id="bb-holes" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.6" fill="#E2E8F0"/>
+    </pattern>
+    <marker id="wake-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="4" y="4" width="912" height="552" rx="14" class="bg"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="6" height="44" rx="3" fill="#4F46E5"/>
+  <text x="36" y="36" class="header-title">Skema Rangkaian JS12 — Hemat Daya dengan Deep Sleep</text>
+  <text x="36" y="56" class="header-sub">NodeMCU ESP8266 + Kabel Jumper Bangun D0 (GPIO16) → RST + LED Indikator (D1 + 220 Ω)</text>
+
+  <!-- ==================== NODEMCU BOARD ==================== -->
+  <g id="nodemcu">
+    <rect x="88" y="96" width="164" height="346" rx="10" class="pcb"/>
+    <circle cx="98" cy="106" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="106" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="98" cy="432" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <circle cx="242" cy="432" r="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <!-- WiFi Antenna -->
+    <rect x="132" y="108" width="76" height="32" rx="3" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <path d="M 140 134 V 116 H 148 V 134 H 156 V 116 H 164 V 134 H 172 V 116 H 180 V 134 H 188 V 116 H 196 V 134" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- ESP-12E Shield -->
+    <rect x="132" y="143" width="76" height="72" rx="4" class="shield"/>
+    <text x="170" y="174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">ESP-12E</text>
+    <text x="170" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">Deep Sleep</text>
+
+    <text x="170" y="254" text-anchor="middle" class="pcb-title">NodeMCU</text>
+    <text x="170" y="271" text-anchor="middle" class="pcb-sub">ESP8266</text>
+    <text x="170" y="286" text-anchor="middle" class="pcb-sub">RTC Wake: D0→RST</text>
+
+    <rect x="154" y="338" width="32" height="34" rx="2" fill="#0F172A" stroke="#475569" stroke-width="1"/>
+    <text x="170" y="358" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#94A3B8">USB IC</text>
+
+    <rect x="146" y="432" width="48" height="20" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+    <text x="170" y="446" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1E293B">USB 5V</text>
+
+    <!-- Left Pins (RST active!) -->
+    <g id="left-pins">
+      <circle cx="98" cy="130" r="4.5" class="pin-pad-dim"/><text x="108" y="134" class="pin-lbl-dim">A0</text>
+      <circle cx="98" cy="150" r="4.5" class="pin-pad-dim"/><text x="108" y="154" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="170" r="4.5" class="pin-pad-dim"/><text x="108" y="174" class="pin-lbl-dim">RSV</text>
+      <circle cx="98" cy="190" r="4.5" class="pin-pad-dim"/><text x="108" y="194" class="pin-lbl-dim">SD3</text>
+      <circle cx="98" cy="210" r="4.5" class="pin-pad-dim"/><text x="108" y="214" class="pin-lbl-dim">SD2</text>
+      <circle cx="98" cy="230" r="4.5" class="pin-pad-dim"/><text x="108" y="234" class="pin-lbl-dim">SD1</text>
+      <circle cx="98" cy="250" r="4.5" class="pin-pad-dim"/><text x="108" y="254" class="pin-lbl-dim">CMD</text>
+      <circle cx="98" cy="270" r="4.5" class="pin-pad-dim"/><text x="108" y="274" class="pin-lbl-dim">SDO</text>
+      <circle cx="98" cy="290" r="4.5" class="pin-pad-dim"/><text x="108" y="294" class="pin-lbl-dim">CLK</text>
+      <circle cx="98" cy="310" r="4.5" class="pin-pad-dim"/><text x="108" y="314" class="pin-lbl-dim">GND</text>
+      <circle cx="98" cy="330" r="4.5" class="pin-pad-dim"/><text x="108" y="334" class="pin-lbl-dim">3V3</text>
+      <circle cx="98" cy="350" r="4.5" class="pin-pad-dim"/><text x="108" y="354" class="pin-lbl-dim">EN</text>
+
+      <!-- Active RST -->
+      <rect x="106" y="361" width="35" height="17" rx="4" fill="#7C3AED"/>
+      <text x="123.5" y="373.5" text-anchor="middle" class="pin-lbl-act">RST</text>
+      <circle cx="98" cy="370" r="5.8" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="98" cy="390" r="4.5" class="pin-pad-dim"/><text x="108" y="394" class="pin-lbl-dim">GND</text>
+      <circle cx="98" cy="410" r="4.5" class="pin-pad-dim"/><text x="108" y="414" class="pin-lbl-dim">VIN</text>
+    </g>
+
+    <!-- Right Pins (D0, D1, GND active) -->
+    <g id="right-pins">
+      <!-- Active D0 (GPIO16 - Wake-up to RST) -->
+      <rect x="206" y="121" width="29" height="17" rx="4" fill="#7C3AED"/>
+      <text x="220.5" y="133.5" text-anchor="middle" class="pin-lbl-act">D0</text>
+      <circle cx="242" cy="130" r="5.8" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>
+
+      <!-- Active D1 (LED) -->
+      <rect x="206" y="141" width="29" height="17" rx="4" fill="#EA580C"/>
+      <text x="220.5" y="153.5" text-anchor="middle" class="pin-lbl-act">D1</text>
+      <circle cx="242" cy="150" r="5.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="170" r="4.5" class="pin-pad-dim"/><text x="232" y="174" text-anchor="end" class="pin-lbl-dim">D2</text>
+      <circle cx="242" cy="190" r="4.5" class="pin-pad-dim"/><text x="232" y="194" text-anchor="end" class="pin-lbl-dim">D3</text>
+      <circle cx="242" cy="210" r="4.5" class="pin-pad-dim"/><text x="232" y="214" text-anchor="end" class="pin-lbl-dim">D4</text>
+      <circle cx="242" cy="230" r="4.5" class="pin-pad-dim"/><text x="232" y="234" text-anchor="end" class="pin-lbl-dim">3V3</text>
+      <circle cx="242" cy="250" r="4.5" class="pin-pad-dim"/><text x="232" y="254" text-anchor="end" class="pin-lbl-dim">GND</text>
+      <circle cx="242" cy="270" r="4.5" class="pin-pad-dim"/><text x="232" y="274" text-anchor="end" class="pin-lbl-dim">D5</text>
+      <circle cx="242" cy="290" r="4.5" class="pin-pad-dim"/><text x="232" y="294" text-anchor="end" class="pin-lbl-dim">D6</text>
+      <circle cx="242" cy="310" r="4.5" class="pin-pad-dim"/><text x="232" y="314" text-anchor="end" class="pin-lbl-dim">D7</text>
+      <circle cx="242" cy="330" r="4.5" class="pin-pad-dim"/><text x="232" y="334" text-anchor="end" class="pin-lbl-dim">D8</text>
+      <circle cx="242" cy="350" r="4.5" class="pin-pad-dim"/><text x="232" y="354" text-anchor="end" class="pin-lbl-dim">RX</text>
+      <circle cx="242" cy="370" r="4.5" class="pin-pad-dim"/><text x="232" y="374" text-anchor="end" class="pin-lbl-dim">TX</text>
+
+      <!-- Active GND -->
+      <rect x="200" y="381" width="35" height="17" rx="4" fill="#111827" stroke="#64748B" stroke-width="1"/>
+      <text x="217.5" y="393.5" text-anchor="middle" class="pin-lbl-act">GND</text>
+      <circle cx="242" cy="390" r="5.5" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>
+
+      <circle cx="242" cy="410" r="4.5" class="pin-pad-dim"/><text x="232" y="414" text-anchor="end" class="pin-lbl-dim">3V3</text>
+    </g>
+  </g>
+
+  <!-- ==================== BREADBOARD AREA ==================== -->
+  <g id="breadboard">
+    <rect x="478" y="96" width="414" height="346" rx="12" class="breadboard"/>
+    <rect x="490" y="116" width="390" height="248" rx="6" fill="url(#bb-holes)" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="494" y="111" class="bb-title">BREADBOARD</text>
+
+    <!-- Bottom GND Rail (-) -->
+    <rect x="490" y="374" width="390" height="34" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <line x1="504" y1="390" x2="866" y2="390" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="510" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">Rel GND (−)</text>
+    <text x="862" y="385" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563EB">−</text>
+  </g>
+
+  <!-- ==================== WIRES (ZERO CROSSINGS) ==================== -->
+  <g id="wires" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- D0 (GPIO16) -> RST Wake-Up Jumper (Thick Vivid Purple around top & left of NodeMCU) -->
+    <path d="M 248 130 H 274 V 76 H 44 V 370 H 88" stroke="#7C3AED" stroke-width="4.5" marker-end="url(#wake-arrow)"/>
+
+    <!-- D1 (GPIO5) -> R 220 Ohm (Orange) -->
+    <path d="M 248 150 H 516" stroke="#EA580C" stroke-width="4"/>
+    <!-- R -> LED Anode -->
+    <path d="M 624 150 H 680" stroke="#EA580C" stroke-width="3.5"/>
+    <!-- LED Cathode -> GND rail -->
+    <path d="M 744 150 H 848 V 390" stroke="#111827" stroke-width="3.5"/>
+
+    <!-- NodeMCU GND -> Breadboard GND rail (Black) -->
+    <path d="M 248 390 H 506" stroke="#111827" stroke-width="4"/>
+  </g>
+
+  <!-- Junction dots -->
+  <circle cx="516" cy="150" r="4" fill="#EA580C"/>
+  <circle cx="848" cy="390" r="5" fill="#111827"/>
+
+  <!-- ==================== COMPONENTS ==================== -->
+  <!-- Resistor 220 Ohm (Red, Red, Brown, Gold) -->
+  <g id="resistor-1">
+    <text x="570" y="130" text-anchor="middle" class="comp-title">R: 220 Ω</text>
+    <line x1="516" y1="150" x2="536" y2="150" stroke="#64748B" stroke-width="3"/>
+    <line x1="604" y1="150" x2="624" y2="150" stroke="#64748B" stroke-width="3"/>
+    <rect x="536" y="138" width="68" height="24" rx="8" fill="#FDE68A" stroke="#B45309" stroke-width="1.8"/>
+    <rect x="546" y="139" width="6" height="22" fill="#DC2626"/>
+    <rect x="558" y="139" width="6" height="22" fill="#DC2626"/>
+    <rect x="570" y="139" width="6" height="22" fill="#78350F"/>
+    <rect x="588" y="139" width="5" height="22" fill="#D97706"/>
+  </g>
+
+  <!-- LED Indikator Bangun -->
+  <g id="led-1">
+    <text x="712" y="122" text-anchor="middle" class="comp-title">LED (Kedip 3× saat Bangun)</text>
+    <line x1="680" y1="150" x2="692" y2="150" stroke="#64748B" stroke-width="3"/>
+    <line x1="732" y1="150" x2="744" y2="150" stroke="#64748B" stroke-width="3"/>
+    <circle cx="712" cy="150" r="20" fill="#22C55E" stroke="#166534" stroke-width="2"/>
+    <circle cx="706" cy="143" r="5" fill="#BBF7D0" opacity="0.85"/>
+    <line x1="731" y1="138" x2="731" y2="162" stroke="#14532D" stroke-width="3"/>
+    <text x="676" y="141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#16A34A">+</text>
+    <text x="748" y="141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827">−</text>
+    <text x="672" y="186" text-anchor="middle" class="comp-sub">Anoda (+)</text>
+    <text x="752" y="186" text-anchor="middle" class="comp-sub">Katoda (−)</text>
+  </g>
+
+  <!-- ==================== DEEP SLEEP CYCLE & WARNING CARD ==================== -->
+  <g id="deepsleep-card">
+    <rect x="506" y="212" width="322" height="138" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="667" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#5B21B6">Cara Kerja Kabel D0 (GPIO16) → RST</text>
+
+    <text x="520" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#3B0764">1. Saat bangun: jalankan setup(), kedip LED 3×,</text>
+    <text x="532" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#3B0764">simpan hitungan di RTC memory.</text>
+    <text x="520" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#3B0764">2. ESP.deepSleep(10000000ULL) → tidur 10 detik.</text>
+    <text x="520" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#6D28D9">3. Timer habis: D0 kirim pulsa LOW ke RST →</text>
+    <text x="532" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#3B0764">chip reset &amp; bangun lagi dari setup()!</text>
+    <text x="520" y="339" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">Catatan: loop() tidak pernah dijalankan.</text>
+  </g>
+
+  <!-- ==================== WIRE LABELS & UPLOAD WARNING ==================== -->
+  <g id="wire-labels">
+    <!-- D0 -> RST Top Pill -->
+    <rect x="66" y="64" width="212" height="24" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="172" y="80" text-anchor="middle" class="wire-lbl" fill="#6D28D9">Jumper D0 (GPIO16) → RST</text>
+
+    <!-- D1 Label -->
+    <rect x="292" y="137" width="166" height="26" rx="13" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+    <text x="375" y="154" text-anchor="middle" class="wire-lbl" fill="#C2410C">D1 (GPIO5) → LED</text>
+
+    <!-- GND Label -->
+    <rect x="292" y="377" width="166" height="26" rx="13" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="375" y="394" text-anchor="middle" class="wire-lbl" fill="#111827">GND → Katoda (−)</text>
+
+    <!-- Prominent Upload Warning in middle space -->
+    <rect x="278" y="212" width="186" height="126" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <text x="371" y="234" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#B91C1C">⚠️ SAAT UPLOAD!</text>
+    <text x="371" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#991B1B">LEPAS kabel D0–RST</text>
+    <text x="371" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#7F1D1D">sebelum klik Upload di</text>
+    <text x="371" y="287" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#7F1D1D">Arduino IDE (agar tidak</text>
+    <text x="371" y="302" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#7F1D1D">gagal upload).</text>
+    <text x="371" y="324" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#15803D">Pasang lagi setelah selesai!</text>
+  </g>
+
+  <!-- ==================== LEGEND & NOTES ==================== -->
+  <g id="footer">
+    <rect x="20" y="468" width="880" height="74" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="38" y1="490" x2="66" y2="490" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="74" y="494" class="legend-text">Jumper Bangun D0 → RST (Wajib)</text>
+
+    <line x1="316" y1="490" x2="344" y2="490" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+    <text x="352" y="494" class="legend-text">Output LED (D1 / GPIO5)</text>
+
+    <line x1="546" y1="490" x2="574" y2="490" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <text x="582" y="494" class="legend-text">GND (−)</text>
+
+    <line x1="36" y1="506" x2="884" y2="506" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="38" y="527" class="note-text">⚠️ Jangan jadikan D0 sebagai OUTPUT HIGH saat tersambung ke RST. Cabut-colok USB untuk mereset penghitung bangun RTC ke 1.</text>
+  </g>
+</svg>
