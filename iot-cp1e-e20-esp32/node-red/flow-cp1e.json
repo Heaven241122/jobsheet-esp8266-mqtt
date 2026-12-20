@@ -1,0 +1,553 @@
+[
+  {
+    "id": "flow_cp1e",
+    "type": "tab",
+    "label": "Jembatan CP1E",
+    "disabled": false,
+    "info": "Kontrol, pemantauan, dan pengukuran latensi jembatan I/O ESP32–CP1E.",
+    "env": []
+  },
+  {
+    "id": "mqtt_broker_lokal",
+    "type": "mqtt-broker",
+    "name": "Mosquitto lokal",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ui_tab_dashboard_1",
+    "type": "ui_tab",
+    "name": "Dashboard 1",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_group_kontrol",
+    "type": "ui_group",
+    "name": "Kontrol",
+    "tab": "ui_tab_dashboard_1",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_status",
+    "type": "ui_group",
+    "name": "Status",
+    "tab": "ui_tab_dashboard_1",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_uji_lokal",
+    "type": "ui_group",
+    "name": "Uji Latensi Lokal ESP32",
+    "tab": "ui_tab_dashboard_1",
+    "order": 3,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_uji_e2e",
+    "type": "ui_group",
+    "name": "Uji End-to-End Node-RED",
+    "tab": "ui_tab_dashboard_1",
+    "order": 4,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_switch_perintah_a",
+    "type": "ui_switch",
+    "z": "flow_cp1e",
+    "name": "Saklar perintah A",
+    "label": "Perintah A",
+    "tooltip": "Kirim 1 atau 0 ke cp1e/perintah/a dengan QoS 1",
+    "group": "ui_group_kontrol",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "decouple": "false",
+    "topic": "cp1e/perintah/a",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "1",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "0",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "animate": true,
+    "className": "",
+    "x": 170,
+    "y": 160,
+    "wires": [
+      [
+        "mqtt_out_perintah_a"
+      ]
+    ]
+  },
+  {
+    "id": "ui_switch_perintah_b",
+    "type": "ui_switch",
+    "z": "flow_cp1e",
+    "name": "Saklar perintah B",
+    "label": "Perintah B",
+    "tooltip": "Kirim 1 atau 0 ke cp1e/perintah/b dengan QoS 1",
+    "group": "ui_group_kontrol",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "decouple": "false",
+    "topic": "cp1e/perintah/b",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "1",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "0",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "animate": true,
+    "className": "",
+    "x": 170,
+    "y": 220,
+    "wires": [
+      [
+        "mqtt_out_perintah_b"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_out_perintah_a",
+    "type": "mqtt out",
+    "z": "flow_cp1e",
+    "name": "Publish perintah A (QoS 1)",
+    "topic": "cp1e/perintah/a",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correlate": "",
+    "expiry": "",
+    "broker": "mqtt_broker_lokal",
+    "x": 470,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "mqtt_out_perintah_b",
+    "type": "mqtt out",
+    "z": "flow_cp1e",
+    "name": "Publish perintah B (QoS 1)",
+    "topic": "cp1e/perintah/b",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correlate": "",
+    "expiry": "",
+    "broker": "mqtt_broker_lokal",
+    "x": 470,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "mqtt_in_status_a",
+    "type": "mqtt in",
+    "z": "flow_cp1e",
+    "name": "Subscribe status A",
+    "topic": "cp1e/status/a",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "mqtt_broker_lokal",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 320,
+    "wires": [
+      [
+        "fn_format_status_a",
+        "fn_uji_e2e"
+      ]
+    ]
+  },
+  {
+    "id": "fn_format_status_a",
+    "type": "function",
+    "z": "flow_cp1e",
+    "name": "Format indikator A",
+    "func": "// Ubah payload MQTT menjadi teks yang mudah dibaca di dashboard.\nmsg.payload = String(msg.payload).trim() === \"1\" ? \"ON\" : \"OFF\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 300,
+    "wires": [
+      [
+        "ui_text_status_a"
+      ]
+    ]
+  },
+  {
+    "id": "ui_text_status_a",
+    "type": "ui_text",
+    "z": "flow_cp1e",
+    "group": "ui_group_status",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Indikator status A",
+    "label": "Status A",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 690,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "mqtt_in_status_b",
+    "type": "mqtt in",
+    "z": "flow_cp1e",
+    "name": "Subscribe status B",
+    "topic": "cp1e/status/b",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "mqtt_broker_lokal",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 390,
+    "wires": [
+      [
+        "fn_format_status_b"
+      ]
+    ]
+  },
+  {
+    "id": "fn_format_status_b",
+    "type": "function",
+    "z": "flow_cp1e",
+    "name": "Format indikator B",
+    "func": "// Ubah payload MQTT menjadi teks yang mudah dibaca di dashboard.\nmsg.payload = String(msg.payload).trim() === \"1\" ? \"ON\" : \"OFF\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 390,
+    "wires": [
+      [
+        "ui_text_status_b"
+      ]
+    ]
+  },
+  {
+    "id": "ui_text_status_b",
+    "type": "ui_text",
+    "z": "flow_cp1e",
+    "group": "ui_group_status",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "Indikator status B",
+    "label": "Status B",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 690,
+    "y": 390,
+    "wires": []
+  },
+  {
+    "id": "mqtt_in_esp32_online",
+    "type": "mqtt in",
+    "z": "flow_cp1e",
+    "name": "Subscribe ESP32 online",
+    "topic": "cp1e/esp32/online",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "mqtt_broker_lokal",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 460,
+    "wires": [
+      [
+        "fn_format_esp32_online"
+      ]
+    ]
+  },
+  {
+    "id": "fn_format_esp32_online",
+    "type": "function",
+    "z": "flow_cp1e",
+    "name": "Format indikator ESP32",
+    "func": "// Payload 1 berarti ESP32 tersambung; payload LWT 0 berarti luring.\nmsg.payload = String(msg.payload).trim() === \"1\" ? \"ONLINE\" : \"OFFLINE\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 460,
+    "wires": [
+      [
+        "ui_text_esp32_online"
+      ]
+    ]
+  },
+  {
+    "id": "ui_text_esp32_online",
+    "type": "ui_text",
+    "z": "flow_cp1e",
+    "group": "ui_group_status",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "name": "Indikator ESP32 online",
+    "label": "ESP32",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 700,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "ui_button_uji_lokal",
+    "type": "ui_button",
+    "z": "flow_cp1e",
+    "name": "Tombol uji latensi lokal",
+    "group": "ui_group_uji_lokal",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "label": "Uji latensi 100 sampel",
+    "tooltip": "Minta ESP32 menjalankan 100 sampel uji latensi lokal",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "100",
+    "payloadType": "num",
+    "topic": "cp1e/uji/mulai",
+    "topicType": "str",
+    "x": 180,
+    "y": 560,
+    "wires": [
+      [
+        "mqtt_out_uji_mulai"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_out_uji_mulai",
+    "type": "mqtt out",
+    "z": "flow_cp1e",
+    "name": "Publish uji lokal 100 sampel",
+    "topic": "cp1e/uji/mulai",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correlate": "",
+    "expiry": "",
+    "broker": "mqtt_broker_lokal",
+    "x": 480,
+    "y": 560,
+    "wires": []
+  },
+  {
+    "id": "mqtt_in_uji_hasil",
+    "type": "mqtt in",
+    "z": "flow_cp1e",
+    "name": "Subscribe hasil uji lokal",
+    "topic": "cp1e/uji/hasil",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "mqtt_broker_lokal",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 630,
+    "wires": [
+      [
+        "fn_format_uji_lokal"
+      ]
+    ]
+  },
+  {
+    "id": "fn_format_uji_lokal",
+    "type": "function",
+    "z": "flow_cp1e",
+    "name": "Format JSON hasil uji lokal",
+    "func": "// Baca JSON dari ESP32 dan sediakan seluruh statistik untuk dashboard.\nconst kunci = [\n    \"on_min\", \"on_median\", \"on_p95\", \"on_maks\",\n    \"off_min\", \"off_median\", \"off_p95\", \"off_maks\", \"timeout\"\n];\nlet data = msg.payload;\ntry {\n    if (typeof data === \"string\") {\n        data = JSON.parse(data);\n    }\n} catch (galat) {\n    node.warn(\"JSON hasil uji lokal tidak valid: \" + galat.message);\n    data = {};\n}\nif (!data || typeof data !== \"object\") {\n    data = {};\n}\nconst hasil = {};\nfor (const nama of kunci) {\n    const nilai = data[nama];\n    hasil[nama] = nilai !== null && nilai !== \"\" && Number.isFinite(Number(nilai))\n        ? Number(nilai)\n        : null;\n}\nmsg.payload = hasil;\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 460,
+    "y": 630,
+    "wires": [
+      [
+        "ui_template_uji_lokal"
+      ]
+    ]
+  },
+  {
+    "id": "ui_template_uji_lokal",
+    "type": "ui_template",
+    "z": "flow_cp1e",
+    "group": "ui_group_uji_lokal",
+    "name": "Hasil uji lokal (ms)",
+    "order": 2,
+    "width": 6,
+    "height": 6,
+    "format": "<pre style=\"margin:8px 0;line-height:1.6;white-space:pre-wrap\">ON minimum : {{msg.payload.on_min}} ms\nON median  : {{msg.payload.on_median}} ms\nON p95     : {{msg.payload.on_p95}} ms\nON maksimum: {{msg.payload.on_maks}} ms\nOFF minimum: {{msg.payload.off_min}} ms\nOFF median : {{msg.payload.off_median}} ms\nOFF p95    : {{msg.payload.off_p95}} ms\nOFF maksimum: {{msg.payload.off_maks}} ms\nTimeout    : {{msg.payload.timeout}}</pre>",
+    "storeOutMessages": false,
+    "fwdInMessages": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 720,
+    "y": 630,
+    "wires": []
+  },
+  {
+    "id": "ui_button_uji_e2e",
+    "type": "ui_button",
+    "z": "flow_cp1e",
+    "name": "Tombol uji end-to-end",
+    "group": "ui_group_uji_e2e",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "label": "Uji end-to-end 20 siklus",
+    "tooltip": "Ukur ON dan OFF sebanyak 20 siklus; timeout 2 detik per langkah",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "20",
+    "payloadType": "num",
+    "topic": "uji/e2e/mulai",
+    "topicType": "str",
+    "x": 180,
+    "y": 760,
+    "wires": [
+      [
+        "fn_uji_e2e"
+      ]
+    ]
+  },
+  {
+    "id": "fn_uji_e2e",
+    "type": "function",
+    "z": "flow_cp1e",
+    "name": "Uji end-to-end 20 siklus",
+    "func": "// Jalankan state machine agar pesan status MQTT tetap dapat diterima.\n// Seluruh sampel dan keadaan pengujian disimpan di flow context.\nconst JUMLAH_SIKLUS = 20;\nconst TIMEOUT_LANGKAH = 2000;\nconst JEDA_AWAL = 300;\nconst JEDA_ON_OFF = 200;\nconst JEDA_SIKLUS = 300;\nconst TOPIK_PERINTAH = \"cp1e/perintah/a\";\nconst TOPIK_STATUS = \"cp1e/status/a\";\n\n// Simpan handle timer di context node agar tetap ada di antara pesan masuk.\nfunction hapusPewaktu() {\n    clearTimeout(context.get(\"pewaktu\"));\n    context.set(\"pewaktu\", null);\n}\n\nfunction hapusPenunda() {\n    clearTimeout(context.get(\"penunda\"));\n    context.set(\"penunda\", null);\n}\n\n// Hitung min, median, p95 nearest-rank, dan maks dalam milidetik.\nfunction statistik(sampel) {\n    if (sampel.length === 0) {\n        return { min: null, median: null, p95: null, maks: null };\n    }\n    const urut = sampel.slice().sort((a, b) => a - b);\n    const tengah = Math.floor(urut.length / 2);\n    const median = urut.length % 2 === 1\n        ? urut[tengah]\n        : (urut[tengah - 1] + urut[tengah]) / 2;\n    const indeksP95 = Math.max(0, Math.ceil(urut.length * 0.95) - 1);\n    return {\n        min: urut[0],\n        median: median,\n        p95: urut[indeksP95],\n        maks: urut[urut.length - 1]\n    };\n}\n\nfunction buatHasil(s) {\n    const on = statistik(s.on);\n    const off = statistik(s.off);\n    return {\n        status: s.kesalahan || (\"Selesai \" + s.siklus + \" siklus\"),\n        siklus_selesai: s.siklus,\n        on_min: on.min,\n        on_median: on.median,\n        on_p95: on.p95,\n        on_maks: on.maks,\n        off_min: off.min,\n        off_median: off.median,\n        off_p95: off.p95,\n        off_maks: off.maks,\n        timeout: s.timeout\n    };\n}\n\nfunction kirimHasil(s) {\n    node.send([null, { topic: \"uji/e2e/hasil\", payload: buatHasil(s) }]);\n}\n\n// Hentikan pengujian bila satu langkah tidak selesai dalam 2 detik.\nfunction pasangTimeout(s) {\n    hapusPewaktu();\n    const handle = setTimeout(() => {\n        context.set(\"pewaktu\", null);\n        if (!s.aktif) {\n            return;\n        }\n        s.timeout += 1;\n        s.aktif = false;\n        const ditunggu = s.fase === \"tunggu_on\" ? \"status/a=1\" : \"status/a=0\";\n        s.kesalahan = \"Timeout 2000 ms menunggu \" + ditunggu +\n            \" pada siklus \" + (s.siklus + 1);\n        flow.set(\"ujiE2E\", s);\n        node.status({ fill: \"red\", shape: \"ring\", text: s.kesalahan });\n        kirimHasil(s);\n    }, TIMEOUT_LANGKAH);\n    context.set(\"pewaktu\", handle);\n}\n\n// Catat waktu tepat sebelum perintah dikirim ke node MQTT keluar.\nfunction kirimPerintah(s, nilai) {\n    s.fase = nilai === \"1\" ? \"tunggu_on\" : \"tunggu_off\";\n    flow.set(\"ujiE2E\", s);\n    node.status({\n        fill: \"blue\",\n        shape: \"dot\",\n        text: \"Siklus \" + (s.siklus + 1) + \"/\" + JUMLAH_SIKLUS + \" kirim \" + nilai\n    });\n    pasangTimeout(s);\n    s.mulaiLangkah = Date.now();\n    node.send([{ topic: TOPIK_PERINTAH, payload: nilai, qos: 1, retain: false }, null]);\n    flow.set(\"ujiE2E\", s);\n}\n\n// Tombol dashboard memulai pengujian baru dan membersihkan timer lama.\nif (msg.topic === \"uji/e2e/mulai\") {\n    hapusPewaktu();\n    hapusPenunda();\n    const s = {\n        aktif: true,\n        siklus: 0,\n        fase: \"persiapan_awal\",\n        mulaiLangkah: 0,\n        on: [],\n        off: [],\n        timeout: 0,\n        kesalahan: \"\"\n    };\n    flow.set(\"ujiE2E\", s);\n\n    // Matikan kanal A lebih dahulu agar siklus 1 selalu mendapat tepi ON baru.\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Persiapan OFF, jeda 300 ms\" });\n    node.send([{ topic: TOPIK_PERINTAH, payload: \"0\", qos: 1, retain: false }, null]);\n    const handle = setTimeout(() => {\n        context.set(\"penunda\", null);\n        if (s.aktif && s.fase === \"persiapan_awal\") {\n            kirimPerintah(s, \"1\");\n        }\n    }, JEDA_AWAL);\n    context.set(\"penunda\", handle);\n    return null;\n}\n\nif (msg.topic !== TOPIK_STATUS) {\n    return null;\n}\n\nconst s = flow.get(\"ujiE2E\");\nif (!s || !s.aktif) {\n    return null;\n}\nconst nilai = String(msg.payload).trim();\n\n// Tepi status yang sesuai mengakhiri pengukuran langkah saat ini.\nif (s.fase === \"tunggu_on\" && nilai === \"1\") {\n    hapusPewaktu();\n    s.on.push(Date.now() - s.mulaiLangkah);\n    s.fase = \"jeda_on_off\";\n    flow.set(\"ujiE2E\", s);\n\n    // Jeda ini berada di luar pengukuran OFF karena waktu mulai dicatat saat kirim 0.\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Jeda 200 ms sebelum OFF\" });\n    hapusPenunda();\n    const handle = setTimeout(() => {\n        context.set(\"penunda\", null);\n        if (s.aktif && s.fase === \"jeda_on_off\") {\n            kirimPerintah(s, \"0\");\n        }\n    }, JEDA_ON_OFF);\n    context.set(\"penunda\", handle);\n    return null;\n}\n\nif (s.fase === \"tunggu_off\" && nilai === \"0\") {\n    hapusPewaktu();\n    s.off.push(Date.now() - s.mulaiLangkah);\n    s.siklus += 1;\n\n    if (s.siklus >= JUMLAH_SIKLUS) {\n        s.aktif = false;\n        s.fase = \"selesai\";\n        flow.set(\"ujiE2E\", s);\n        node.status({ fill: \"green\", shape: \"dot\", text: \"Selesai 20 siklus\" });\n        kirimHasil(s);\n        return null;\n    }\n\n    // Beri jeda 300 ms sebelum siklus berikutnya dimulai.\n    s.fase = \"jeda\";\n    flow.set(\"ujiE2E\", s);\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Jeda 300 ms\" });\n    hapusPenunda();\n    const handle = setTimeout(() => {\n        context.set(\"penunda\", null);\n        if (s.aktif && s.fase === \"jeda\") {\n            kirimPerintah(s, \"1\");\n        }\n    }, JEDA_SIKLUS);\n    context.set(\"penunda\", handle);\n}\nreturn null;",
+    "outputs": 2,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "// Bersihkan kedua timer saat node dihentikan atau flow di-deploy ulang.\nclearTimeout(context.get(\"pewaktu\"));\nclearTimeout(context.get(\"penunda\"));\ncontext.set(\"pewaktu\", null);\ncontext.set(\"penunda\", null);",
+    "libs": [],
+    "outputLabels": [
+      "Perintah A",
+      "Hasil statistik"
+    ],
+    "x": 470,
+    "y": 760,
+    "wires": [
+      [
+        "mqtt_out_perintah_a"
+      ],
+      [
+        "ui_template_uji_e2e"
+      ]
+    ]
+  },
+  {
+    "id": "ui_template_uji_e2e",
+    "type": "ui_template",
+    "z": "flow_cp1e",
+    "group": "ui_group_uji_e2e",
+    "name": "Hasil uji end-to-end (ms)",
+    "order": 2,
+    "width": 6,
+    "height": 6,
+    "format": "<div style=\"padding:8px 0;line-height:1.6\"><div>{{msg.payload.status}}</div><div>Siklus selesai: {{msg.payload.siklus_selesai}}/20</div><pre style=\"line-height:1.6;white-space:pre-wrap\">ON minimum : {{msg.payload.on_min}} ms\nON median  : {{msg.payload.on_median}} ms\nON p95     : {{msg.payload.on_p95}} ms\nON maksimum: {{msg.payload.on_maks}} ms\nOFF minimum: {{msg.payload.off_min}} ms\nOFF median : {{msg.payload.off_median}} ms\nOFF p95    : {{msg.payload.off_p95}} ms\nOFF maksimum: {{msg.payload.off_maks}} ms\nTimeout    : {{msg.payload.timeout}}</pre></div>",
+    "storeOutMessages": false,
+    "fwdInMessages": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 750,
+    "y": 820,
+    "wires": []
+  }
+]
