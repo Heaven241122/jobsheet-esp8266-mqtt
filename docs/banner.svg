@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">Jobsheet ESP8266 — dari rangkaian ke dashboard</title>
+  <desc id="desc">Ilustrasi animasi papan sirkuit NodeMCU ESP8266 mengirimkan paket data MQTT menuju dashboard IoT.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172554"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#22d3ee" stroke-opacity=".06"/>
+    </pattern>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      text { font-family: Consolas, "Courier New", monospace; }
+      .trace-flow { stroke-dasharray: 8 12; animation: dash 2.4s linear infinite; }
+      .led { animation: pulse 1.8s ease-in-out infinite; }
+      .signal { animation: signal 2s ease-in-out infinite; }
+      .signal.two { animation-delay: .45s; }
+      .bar { animation: bars 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+      .bar.b2 { animation-delay: .35s; }
+      .bar.b3 { animation-delay: .7s; }
+      .bar.b4 { animation-delay: 1.05s; }
+      .packet-static { display: none; }
+      @keyframes dash { to { stroke-dashoffset: -40; } }
+      @keyframes pulse { 50% { opacity: .35; } }
+      @keyframes signal { 50% { opacity: .25; } }
+      @keyframes bars { 50% { transform: scaleY(.58); } }
+      @media (prefers-reduced-motion: reduce) {
+        .trace-flow, .led, .signal, .bar { animation: none; }
+        .packet { display: none; }
+        .packet-static { display: inline; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="20" fill="url(#grid)"/>
+  <path d="M20 4H1260" stroke="#22d3ee" stroke-width="4"/>
+  <circle cx="1230" cy="36" r="4" fill="#34d399" class="led"/>
+  <text x="1218" y="41" text-anchor="end" fill="#94a3b8" font-size="14" letter-spacing="2">LAB / IoT</text>
+
+  <g>
+    <text x="54" y="80" fill="#34d399" font-size="15" font-weight="700" letter-spacing="3">JOBSHEET PRAKTIKUM</text>
+    <text x="50" y="150" fill="#e6edf3" font-size="64" font-weight="700">ESP8266</text>
+    <path d="M54 171H340" stroke="#22d3ee" stroke-width="2"/>
+    <text x="54" y="205" fill="#e6edf3" font-size="19">Rangkai. Program. Amati.</text>
+    <text x="54" y="238" fill="#94a3b8" font-size="14">12 jobsheet • ensiklopedia • riset IoT</text>
+    <text x="54" y="274" fill="#a78bfa" font-size="13">SMK  /  NodeMCU  /  MQTT</text>
+  </g>
+
+  <g fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M387 104H424V88H455" opacity=".35"/>
+    <path d="M387 224H417V250H476" opacity=".35"/>
+    <path d="M692 236H735V270H790" opacity=".35"/>
+    <path class="trace-flow" d="M392 104H424V88H455"/>
+    <path class="trace-flow" d="M392 224H417V250H476"/>
+    <path class="trace-flow" d="M692 236H735V270H790"/>
+  </g>
+  <g fill="#0a0e14" stroke="#34d399" stroke-width="2">
+    <circle cx="387" cy="104" r="5"/><circle cx="387" cy="224" r="5"/>
+    <circle cx="790" cy="270" r="5"/>
+  </g>
+
+  <g>
+    <rect x="449" y="59" width="260" height="190" rx="16" fill="url(#board)" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="469" y="79" width="220" height="150" rx="9" fill="none" stroke="#334155"/>
+    <path d="M481 97H512M481 111H500M646 211H676M658 197H676" stroke="#a78bfa" stroke-width="2"/>
+    <g fill="#94a3b8">
+      <circle cx="449" cy="91" r="4"/><circle cx="449" cy="119" r="4"/><circle cx="449" cy="147" r="4"/><circle cx="449" cy="175" r="4"/><circle cx="449" cy="203" r="4"/>
+      <circle cx="709" cy="91" r="4"/><circle cx="709" cy="119" r="4"/><circle cx="709" cy="147" r="4"/><circle cx="709" cy="175" r="4"/><circle cx="709" cy="203" r="4"/>
+    </g>
+    <rect x="528" y="85" width="102" height="69" rx="6" fill="#cbd5e1" stroke="#e6edf3"/>
+    <path d="M541 100H617M541 111H617M541 122H590" stroke="#64748b" stroke-width="3"/>
+    <text x="579" y="143" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">ESP-12E</text>
+    <text x="579" y="181" text-anchor="middle" fill="#e6edf3" font-size="19" font-weight="700">NodeMCU</text>
+    <text x="579" y="202" text-anchor="middle" fill="#22d3ee" font-size="13">ESP8266</text>
+    <circle cx="481" cy="211" r="5" fill="#34d399" class="led" filter="url(#glow)"/>
+    <circle cx="499" cy="211" r="5" fill="#a78bfa" class="led"/>
+    <path d="M550 59V48M608 59V48" stroke="#fbbf24" stroke-width="2"/>
+    <path class="signal" d="M548 48Q579 20 610 48" fill="none" stroke="#34d399" stroke-width="2"/>
+    <path class="signal two" d="M558 48Q579 31 600 48" fill="none" stroke="#34d399" stroke-width="2"/>
+  </g>
+
+  <g>
+    <path d="M727 151H910" fill="none" stroke="#334155" stroke-width="2"/>
+    <path class="trace-flow" d="M727 151H910" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <text x="819" y="132" text-anchor="middle" fill="#94a3b8" font-size="14" letter-spacing="2">DATA / MQTT</text>
+    <g class="packet">
+      <circle r="13" fill="#22d3ee" opacity=".16"/>
+      <circle r="5" fill="#22d3ee" filter="url(#glow)"/>
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M727 151H910"/>
+    </g>
+    <g class="packet">
+      <circle r="10" fill="#a78bfa" opacity=".18"/>
+      <circle r="4" fill="#a78bfa"/>
+      <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M727 151H910"/>
+    </g>
+    <g class="packet-static">
+      <circle cx="819" cy="151" r="12" fill="#22d3ee" opacity=".16"/>
+      <circle cx="819" cy="151" r="5" fill="#22d3ee"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="926" y="59" width="298" height="207" rx="14" fill="#0d1320" stroke="#a78bfa" stroke-width="2"/>
+    <path d="M926 100H1224" stroke="#334155"/>
+    <circle cx="946" cy="80" r="4" fill="#34d399" class="led"/>
+    <text x="960" y="85" fill="#e6edf3" font-size="14" font-weight="700">DASHBOARD IoT</text>
+    <text x="1204" y="85" text-anchor="end" fill="#a78bfa" font-size="14">NODE-RED</text>
+    <rect x="946" y="119" width="120" height="50" rx="7" fill="#111c2d" stroke="#164e63"/>
+    <text x="958" y="138" fill="#94a3b8" font-size="14">DATA SENSOR</text>
+    <path d="M958 155H980L990 144L1001 159L1013 149H1048" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="1082" y="119" width="122" height="50" rx="7" fill="#111c2d" stroke="#365314"/>
+    <text x="1094" y="138" fill="#94a3b8" font-size="14">STATUS</text>
+    <circle cx="1099" cy="153" r="5" fill="#34d399" class="led"/>
+    <text x="1112" y="158" fill="#34d399" font-size="14">TERHUBUNG</text>
+    <path d="M946 239H1204M946 184V239" fill="none" stroke="#334155"/>
+    <path d="M953 224L989 209L1025 217L1061 192L1097 202L1133 184L1195 194" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <rect class="bar" x="969" y="218" width="12" height="21" rx="2" fill="#a78bfa" opacity=".65"/>
+    <rect class="bar b2" x="1005" y="202" width="12" height="37" rx="2" fill="#a78bfa" opacity=".65"/>
+    <rect class="bar b3" x="1041" y="210" width="12" height="29" rx="2" fill="#a78bfa" opacity=".65"/>
+    <rect class="bar b4" x="1077" y="189" width="12" height="50" rx="2" fill="#a78bfa" opacity=".65"/>
+  </g>
+</svg>

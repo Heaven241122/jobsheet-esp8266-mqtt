@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal jobsheet ESP8266 untuk SMK: 12 praktikum, ensiklopedia, riset IoT, dan jembatan IoT untuk PLC Omron CP1E.">
+  <meta name="theme-color" content="#0a0e14">
+  <title>Jobsheet ESP8266 — Laboratorium IoT SMK</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jobsheet ESP8266 untuk SMK">
+  <meta property="og:description" content="12 praktikum IoT siap pakai, ensiklopedia ESP8266, dan jembatan PLC Omron. Gratis, berbahasa Indonesia.">
+  <meta property="og:url" content="https://heaven241122.github.io/jobsheet-esp8266-mqtt/">
+  <meta property="og:image" content="https://heaven241122.github.io/jobsheet-esp8266-mqtt/docs/pratinjau.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0e14;
+      --panel: #0f1621;
+      --panel-2: #111c2a;
+      --line: #263548;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --text: #e6edf3;
+      --muted: #9aabc0;
+      --mono: Consolas, "Cascadia Code", "SFMono-Regular", "Courier New", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(34, 211, 238, .09), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(167, 139, 250, .07), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: var(--cyan); text-underline-offset: .22em; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+    [hidden] { display: none !important; }
+    .shell { width: min(1180px, calc(100% - 36px)); margin-inline: auto; }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 10px;
+      left: 10px;
+      padding: 10px 16px;
+      background: var(--green);
+      color: #06130f;
+      font-weight: 700;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(38, 53, 72, .9);
+      background: rgba(10, 14, 20, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 15px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      background: rgba(34, 211, 238, .08);
+      color: var(--cyan);
+      box-shadow: inset 0 0 18px rgba(34, 211, 238, .08);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .nav-links a { color: var(--muted); font-size: .83rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 38px; align-items: center; padding-block: 64px 76px; }
+    .hero > *, .feature > *, .nav, .nav-links { min-width: 0; }
+    .eyebrow { margin: 0 0 12px; color: var(--green); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 22px; font-size: clamp(2.15rem, 8vw, 4.8rem); line-height: 1.08; letter-spacing: -.055em; }
+    h1 span { color: var(--cyan); }
+    h2 { margin-bottom: 14px; font-size: clamp(1.55rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: -.035em; }
+    h3 { line-height: 1.35; }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: 1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border: 1px solid var(--cyan);
+      border-radius: 7px;
+      background: var(--cyan);
+      color: #061218;
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #67e8f9; }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--text); }
+    .button.secondary:hover { border-color: var(--purple); background: rgba(167, 139, 250, .08); }
+    .button.small { min-height: 42px; padding: 8px 12px; font-size: .76rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 30px 0 0; padding: 0; color: var(--muted); font-size: .74rem; list-style: none; }
+    .hero-meta li::before { margin-right: 7px; color: var(--green); content: "+"; }
+    .terminal {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #2c4156;
+      border-radius: 12px;
+      background: #080d13;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .35), 0 0 45px rgba(34, 211, 238, .06);
+    }
+    .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 12px 15px; border-bottom: 1px solid var(--line); background: #111924; }
+    .terminal-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--purple); }
+    .terminal-dot:nth-child(2) { background: var(--cyan); }
+    .terminal-dot:nth-child(3) { background: var(--green); }
+    .terminal-title { margin-left: auto; color: var(--muted); font-size: .68rem; }
+    .terminal-body { min-height: 285px; padding: 24px 20px; font-size: clamp(.7rem, 2.6vw, .87rem); }
+    .terminal-line { margin-bottom: 15px; opacity: 0; animation: terminal-in .35s ease forwards; }
+    .terminal-line:nth-child(1) { animation-delay: .2s; }
+    .terminal-line:nth-child(2) { animation-delay: .8s; }
+    .terminal-line:nth-child(3) { animation-delay: 1.4s; }
+    .terminal-line:nth-child(4) { animation-delay: 2s; }
+    .terminal-line:nth-child(5) { animation-delay: 2.6s; }
+    .terminal-line:nth-child(6) { animation-delay: 3.2s; }
+    .prompt { color: var(--green); }
+    .command { color: var(--text); }
+    .output { color: var(--muted); }
+    .ok { color: var(--cyan); }
+    .cursor { display: inline-block; width: .65em; height: 1.1em; margin-left: 4px; background: var(--green); vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+    .terminal-scan { position: absolute; inset: 48px 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(34, 211, 238, .5), transparent); animation: scan 4s linear infinite; }
+    @keyframes terminal-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes scan { from { transform: translateY(0); } to { transform: translateY(250px); } }
+    .section { padding-block: 66px; scroll-margin-top: 80px; }
+    .section + .section { border-top: 1px solid rgba(38, 53, 72, .65); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-heading p { max-width: 620px; margin-bottom: 0; color: var(--muted); }
+    .search-panel { margin-bottom: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: rgba(15, 22, 33, .8); }
+    .search-panel label { display: block; margin-bottom: 9px; color: var(--text); font-size: .8rem; font-weight: 700; }
+    .search-row { display: flex; gap: 10px; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-wrap::before { position: absolute; top: 9px; left: 15px; color: var(--cyan); content: ">"; font-weight: 700; }
+    .search-wrap input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 15px 10px 36px;
+      border: 1px solid #385069;
+      border-radius: 7px;
+      background: #080d13;
+      color: var(--text);
+    }
+    .search-wrap input::placeholder { color: #718398; }
+    .clear-button { min-width: 76px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--text); cursor: pointer; }
+    .clear-button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .search-status { margin: 10px 0 0; color: var(--muted); font-size: .76rem; }
+    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+    .job-card {
+      display: flex;
+      overflow: hidden;
+      min-width: 0;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: linear-gradient(150deg, rgba(17, 28, 42, .95), rgba(12, 19, 28, .98));
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .job-card:hover { border-color: rgba(34, 211, 238, .65); transform: translateY(-3px); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 17px; }
+    .job-number { color: var(--green); font-size: .79rem; font-weight: 700; letter-spacing: .12em; }
+    .job-tag { color: var(--purple); font-size: .65rem; letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+    .job-image { width: 100%; height: auto; aspect-ratio: 920 / 560; border-block: 1px solid var(--line); background: #f8fafc; object-fit: contain; }
+    .card-body { display: flex; flex: 1; flex-direction: column; padding: 19px 17px 17px; }
+    .card-body h3 { margin-bottom: 10px; font-size: 1.01rem; }
+    .card-body p { margin-bottom: 18px; color: var(--muted); font-size: .78rem; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; }
+    .card-actions .button { flex: 1; min-width: 104px; }
+    .empty-state { padding: 30px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); text-align: center; }
+    .feature { display: grid; gap: 28px; align-items: center; padding: clamp(20px, 4vw, 38px); border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(135deg, rgba(34, 211, 238, .04), rgba(167, 139, 250, .05)); }
+    .feature-media { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #f8fafc; }
+    .feature-media img { width: 100%; height: 100%; object-fit: contain; }
+    .feature-copy > p { color: var(--muted); }
+    .check-list { margin: 22px 0; padding: 0; list-style: none; }
+    .check-list li { margin-bottom: 10px; color: var(--muted); font-size: .85rem; }
+    .check-list li::before { margin-right: 10px; color: var(--green); content: "[+]"; }
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px; }
+    .resource-card { padding: 23px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .resource-code { color: var(--purple); font-size: .68rem; letter-spacing: .1em; }
+    .resource-card h3 { margin: 12px 0; font-size: 1rem; }
+    .resource-card p { min-height: 5em; color: var(--muted); font-size: .79rem; }
+    .resource-card a { display: inline-flex; min-height: 40px; align-items: center; margin-right: 15px; font-size: .78rem; }
+    .safety-note { margin-top: 20px; padding: 14px 16px; border-left: 3px solid var(--green); background: rgba(52, 211, 153, .06); color: var(--muted); font-size: .78rem; }
+    .status-note { margin-top: 28px; color: var(--muted); font-size: .75rem; }
+    .site-footer { margin-top: 40px; border-top: 1px solid var(--line); background: #080c12; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-block: 28px; color: var(--muted); font-size: .74rem; }
+    .footer-inner p { margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    noscript p { color: var(--muted); font-size: .78rem; }
+    @media (min-width: 800px) {
+      .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); min-height: 650px; }
+      .feature { grid-template-columns: 1fr 1fr; }
+      .feature.reverse .feature-media { order: 2; }
+    }
+    @media (max-width: 650px) {
+      .nav { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 8px 14px; }
+      .hero { padding-block: 44px 54px; }
+      .terminal-body { min-height: 265px; padding: 20px 14px; }
+      .section { padding-block: 48px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .search-row { flex-direction: column; }
+      .clear-button { min-height: 44px; }
+      .feature.reverse .feature-media { order: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .terminal-line { opacity: 1; transform: none; }
+      .cursor, .terminal-scan { display: none; }
+      .button:hover, .job-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigasi utama">
+      <a class="brand" href="#atas" aria-label="Jobsheet ESP8266, kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">μC</span>
+        <span>JOBSHEET_ESP8266</span>
+      </a>
+      <div class="nav-links">
+        <a href="#jobsheet">Jobsheet</a>
+        <a href="#ensiklopedia">Ensiklopedia</a>
+        <a href="#riset">Riset IoT</a>
+        <a href="#plc">PLC CP1E</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="hero shell" id="atas" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Laboratorium terbuka / SMK</p>
+        <h1 id="hero-title">Dari pin GPIO ke <span>dunia IoT.</span></h1>
+        <p class="hero-copy">Rangkai NodeMCU, tulis program, amati hasilnya. Pilih 12 jobsheet ESP8266, baca ensiklopedia, atau lanjutkan ke MQTT dan jembatan IoT untuk PLC.</p>
+        <div class="actions">
+          <a class="button" href="#jobsheet">Mulai praktikum <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt">Buka repositori <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="hero-meta" aria-label="Isi utama">
+          <li>12 praktikum</li>
+          <li>14 bab ensiklopedia</li>
+          <li>ESP32 + PLC</li>
+        </ul>
+      </div>
+      <div class="terminal" role="img" aria-label="Terminal animasi yang menampilkan pilihan jobsheet ESP8266">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+          <span class="terminal-title">lab@esp8266: ~/jobsheet</span>
+        </div>
+        <div class="terminal-body" aria-hidden="true">
+          <p class="terminal-line"><span class="prompt">$</span> <span class="command">mulai --belajar esp8266</span></p>
+          <p class="terminal-line output">Memuat 12 jobsheet...</p>
+          <p class="terminal-line"><span class="ok">[OK]</span> <span class="output">Rangkaian + kode + PDF</span></p>
+          <p class="terminal-line"><span class="prompt">$</span> <span class="command">pilih JS01</span></p>
+          <p class="terminal-line output">Web server kontrol 2 LED</p>
+          <p class="terminal-line"><span class="prompt">lab@esp8266:~$</span><span class="cursor"></span></p>
+        </div>
+        <div class="terminal-scan" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="jobsheet" aria-labelledby="jobsheet-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Praktikum</p>
+          <h2 id="jobsheet-title">Pilih jobsheet</h2>
+        </div>
+        <p>Setiap praktikum memuat teori singkat, skema, kode lengkap, langkah kerja, tabel pengamatan, dan troubleshooting.</p>
+      </div>
+
+      <div class="search-panel">
+        <label for="pencarian">Cari berdasarkan nomor, judul, atau komponen</label>
+        <div class="search-row">
+          <div class="search-wrap">
+            <input id="pencarian" type="search" placeholder="Contoh: JS01, OLED, sensor" autocomplete="off" aria-controls="daftar-jobsheet" aria-describedby="search-help hasil-pencarian">
+          </div>
+          <button class="clear-button" id="hapus-pencarian" type="button" hidden>Hapus</button>
+        </div>
+        <p class="search-status" id="search-help">Gunakan tombol Tab untuk berpindah dan Enter untuk membuka tautan.</p>
+        <p class="search-status" id="hasil-pencarian" role="status" aria-live="polite">Menampilkan 12 jobsheet.</p>
+        <noscript><p>Aktifkan JavaScript untuk memakai pencarian; semua jobsheet tetap tersedia di bawah.</p></noscript>
+      </div>
+
+      <div class="jobs-grid" id="daftar-jobsheet">
+        <article class="job-card" data-search="JS01 web server kontrol 2 LED WiFi GPIO D1 D2 resistor">
+          <div class="card-top"><span class="job-number">JS01</span><span class="job-tag">Web server</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS01-rangkaian.svg" alt="Rangkaian JS01: NodeMCU dengan LED merah dan hijau" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Web Server Kontrol 2 LED</h3>
+            <p>Kendalikan dua LED melalui tombol pada halaman web dan WiFi 2,4 GHz.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS01-web-server-led.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS01-web-server-led.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS02 web server suhu kelembapan DHT11 sensor WiFi">
+          <div class="card-top"><span class="job-number">JS02</span><span class="job-tag">Monitoring</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS02-rangkaian.svg" alt="Rangkaian JS02: NodeMCU dengan sensor DHT11" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Web Server Suhu &amp; Kelembapan DHT11</h3>
+            <p>Baca suhu dan kelembapan, lalu tampilkan datanya pada browser.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS02-web-server-dht11.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS02-web-server-dht11.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS03 teks OLED SSD1306 I2C layar display">
+          <div class="card-top"><span class="job-number">JS03</span><span class="job-tag">I2C / OLED</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS03-rangkaian.svg" alt="Rangkaian JS03: NodeMCU dengan OLED SSD1306" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Teks di OLED SSD1306</h3>
+            <p>Tampilkan teks, penghitung, dan bentuk sederhana melalui komunikasi I2C.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS03-oled-ssd1306.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS03-oled-ssd1306.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS04 sensor gerak radar RCWL-0516 RCWL0516 LED digital">
+          <div class="card-top"><span class="job-number">JS04</span><span class="job-tag">Sensor radar</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS04-rangkaian.svg" alt="Rangkaian JS04: NodeMCU dengan sensor radar RCWL-0516 dan LED" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Sensor Gerak Radar RCWL-0516</h3>
+            <p>Deteksi perubahan sinyal sensor dan nyalakan LED sebagai indikator.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS04-sensor-gerak-rcwl0516.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS04-sensor-gerak-rcwl0516.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS05 input digital tombol push button LED pull-up debounce dasar">
+          <div class="card-top"><span class="job-number">JS05</span><span class="job-tag">Input digital</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS05-rangkaian.svg" alt="Rangkaian JS05: NodeMCU dengan push button dan LED" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Input Digital: Tombol dan LED</h3>
+            <p>Pelajari pull-up internal, deteksi tepi, toggle, dan debounce.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS05-tombol-led.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS05-tombol-led.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS06 input analog potensiometer ADC A0 LED resistor">
+          <div class="card-top"><span class="job-number">JS06</span><span class="job-tag">ADC / Analog</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS06-rangkaian.svg" alt="Rangkaian JS06: NodeMCU dengan potensiometer dan LED" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Input Analog: Potensiometer pada A0</h3>
+            <p>Baca nilai ADC, perkiraan tegangan, dan posisi potensiometer.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS06-potensiometer-adc.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS06-potensiometer-adc.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS07 PWM kecerahan LED slider web WiFi duty cycle">
+          <div class="card-top"><span class="job-number">JS07</span><span class="job-tag">PWM / Web</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS07-rangkaian.svg" alt="Rangkaian JS07: NodeMCU dengan LED untuk praktikum PWM" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>PWM: Kecerahan LED lewat Slider Web</h3>
+            <p>Atur duty cycle dan kecerahan LED melalui slider pada browser.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS07-pwm-slider-web.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS07-pwm-slider-web.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS08 sensor jarak ultrasonik HC-SR04 HCSR04 pembagi tegangan resistor">
+          <div class="card-top"><span class="job-number">JS08</span><span class="job-tag">Sensor jarak</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS08-rangkaian.svg" alt="Rangkaian JS08: NodeMCU dengan HC-SR04 dan pembagi tegangan" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Sensor Jarak Ultrasonik HC-SR04</h3>
+            <p>Ukur pantulan gelombang suara dengan perlindungan pembagi tegangan.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS08-ultrasonik-hcsr04.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS08-ultrasonik-hcsr04.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS09 web server suhu DS18B20 1-Wire OneWire sensor WiFi">
+          <div class="card-top"><span class="job-number">JS09</span><span class="job-tag">1-Wire / Web</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS09-rangkaian.svg" alt="Rangkaian JS09: NodeMCU dengan sensor suhu DS18B20" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Web Server Suhu DS18B20</h3>
+            <p>Tampilkan suhu saat ini, minimum, dan maksimum pada halaman web.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS09-web-server-ds18b20.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS09-web-server-ds18b20.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS10 jam digital NTP OLED SSD1306 WiFi internet waktu">
+          <div class="card-top"><span class="job-number">JS10</span><span class="job-tag">NTP / OLED</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS10-rangkaian.svg" alt="Rangkaian JS10: NodeMCU dengan OLED untuk jam NTP" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Jam Digital NTP di OLED</h3>
+            <p>Sinkronkan waktu dari internet dan tampilkan jam pada layar OLED.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS10-jam-ntp-oled.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS10-jam-ntp-oled.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS11 kontrol LED bot Telegram HTTPS internet Chat ID">
+          <div class="card-top"><span class="job-number">JS11</span><span class="job-tag">Bot / HTTPS</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS11-rangkaian.svg" alt="Rangkaian JS11: NodeMCU dengan LED untuk kontrol bot Telegram" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Kontrol LED lewat Bot Telegram</h3>
+            <p>Terima perintah Telegram melalui HTTPS dan batasi pengguna dengan Chat ID.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS11-bot-telegram-led.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS11-bot-telegram-led.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="job-card" data-search="JS12 hemat daya deep sleep RTC memory D0 RST LED">
+          <div class="card-top"><span class="job-number">JS12</span><span class="job-tag">Deep sleep</span></div>
+          <img class="job-image" src="jobsheet-esp8266-smk/gambar/JS12-rangkaian.svg" alt="Rangkaian JS12: NodeMCU dengan LED dan koneksi D0 ke RST" width="920" height="560" loading="lazy">
+          <div class="card-body">
+            <h3>Hemat Daya dengan Deep Sleep</h3>
+            <p>Bangunkan ESP8266 melalui D0–RST dan simpan hitungan di RTC memory.</p>
+            <div class="card-actions">
+              <a class="button small" href="jobsheet-esp8266-smk/pdf/JS12-deep-sleep.pdf">PDF</a>
+              <a class="button small secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/jobsheet-esp8266-smk/JS12-deep-sleep.md">Baca di GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-state" id="tidak-ditemukan" hidden>Tidak ada jobsheet yang cocok. Coba nomor, judul, atau nama komponen lain.</p>
+    </section>
+
+    <section class="section shell" id="ensiklopedia" aria-labelledby="ensiklopedia-title">
+      <div class="feature">
+        <div class="feature-media">
+          <img src="ensiklopedia-esp8266/gambar/02-blok-diagram.svg" alt="Blok diagram bagian-bagian ESP8266" loading="lazy">
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">02 / Referensi</p>
+          <h2 id="ensiklopedia-title">Ensiklopedia ESP8266</h2>
+          <p>Telusuri perangkat keras, pin, periferal, WiFi, pemrograman, daya, keamanan, dan pemecahan masalah dalam 14 bab berbahasa Indonesia.</p>
+          <ul class="check-list">
+            <li>Panduan memilih papan dan membaca pinout</li>
+            <li>40 ide proyek untuk latihan lanjutan</li>
+            <li>12 contoh kode dan rencana pembiasaan 30 hari</li>
+          </ul>
+          <div class="actions">
+            <a class="button" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/ensiklopedia-esp8266/README.md">Baca di GitHub</a>
+            <a class="button secondary" href="ensiklopedia-esp8266/pdf/Ensiklopedia-ESP8266.pdf">Unduh PDF</a>
+          </div>
+          <p class="status-note">Contoh kode ensiklopedia sudah dikompilasi untuk NodeMCU 1.0 dengan core 3.1.2, tetapi belum diuji pada papan fisik.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="riset" aria-labelledby="riset-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / Pendalaman</p>
+          <h2 id="riset-title">Riset IoT dan praktikum lanjutan</h2>
+        </div>
+        <p>Pelajari arsitektur sistem, protokol, keamanan, dashboard, dan akses jaringan untuk mengembangkan praktikum.</p>
+      </div>
+      <div class="resource-grid">
+        <article class="resource-card">
+          <span class="resource-code">RISET / 01</span>
+          <h3>IoT dari ujung ke ujung</h3>
+          <p>Sembilan bab tentang hardware, konektivitas, protokol, data, keamanan, firmware, operasional, dan karier.</p>
+          <a href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/riset-iot-lengkap/00-README.md">Baca di GitHub ↗</a>
+          <a href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/tree/main/riset-iot-lengkap/pdf">PDF per bab ↗</a>
+        </article>
+        <article class="resource-card">
+          <span class="resource-code">PRAKTIKUM / MQTT</span>
+          <h3>MQTT, Node-RED &amp; Tailscale</h3>
+          <p>Kirim data DHT11 melalui Mosquitto, kendalikan LED, dan bangun dashboard Node-RED dengan akses Tailscale.</p>
+          <a href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/Jobsheet_ESP8266_MQTT_NodeRED_Tailscale.md">Baca di GitHub ↗</a>
+        </article>
+        <article class="resource-card">
+          <span class="resource-code">RISET / INDUSTRI</span>
+          <h3>Komunikasi PLC Omron</h3>
+          <p>Bandingkan jalur komunikasi dan target latensi beberapa keluarga PLC, dengan perkiraan yang ditandai jelas.</p>
+          <a href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/riset-iot-plc-omron/Laporan_IoT_PLC_Omron_Zero_Latency.md">Baca laporan ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="plc" aria-labelledby="plc-title">
+      <div class="feature reverse">
+        <div class="feature-media">
+          <img src="iot-cp1e-e20-esp32/gambar/rangkaian-jembatan.svg" alt="Skema jembatan I/O PLC Omron CP1E, optocoupler, dan ESP32" loading="lazy">
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">04 / IoT industri</p>
+          <h2 id="plc-title">PLC CP1E ↔ ESP32 ↔ Node-RED</h2>
+          <p>Hubungkan terminal I/O CP1E-E20SDR-A ke MQTT melalui ESP32 dan isolasi optocoupler. Materi mencakup rangkaian, ladder, firmware, flow, dan pengujian latensi.</p>
+          <div class="actions">
+            <a class="button" href="iot-cp1e-e20-esp32/pdf/JS-IOT-CP1E-jembatan-io.pdf">PDF jobsheet</a>
+            <a class="button secondary" href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/iot-cp1e-e20-esp32/JS-IOT-CP1E-jembatan-io.md">Baca di GitHub</a>
+          </div>
+          <p class="safety-note"><strong>Keselamatan:</strong> praktikum PLC memerlukan pendampingan guru atau teknisi. Matikan catu AC sebelum merakit; <strong>jangan sambungkan GND ESP32 ke 0 V/24 V atau rangkaian PLC</strong>, dan COM3 khusus jembatan, bukan untuk beban 220 VAC. STOP lokal selalu menang; IoT hanya untuk monitoring dan perintah non-kritis.</p>
+          <p class="safety-note"><strong>Status:</strong> firmware ESP32 dan flow Node-RED belum dikompilasi atau diuji di perangkat asli.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner shell">
+      <p>Belajar dari rangkaian, kode, dan pengamatan.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/LICENSE">Kode: MIT</a>
+        <a href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/LICENSE-docs">Dokumen: CC BY-SA 4.0</a>
+        <a href="https://github.com/Heaven241122/jobsheet-esp8266-mqtt/blob/main/ensiklopedia-esp8266/14-glosarium-sumber.md">Kredit foto</a>
+        <a href="#atas">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const input = document.getElementById("pencarian");
+      const clearButton = document.getElementById("hapus-pencarian");
+      const cards = Array.from(document.querySelectorAll(".job-card"));
+      const status = document.getElementById("hasil-pencarian");
+      const emptyState = document.getElementById("tidak-ditemukan");
+
+      const normalize = (value) => value.toLocaleLowerCase("id").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+      const filterCards = () => {
+        const query = normalize(input.value);
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const text = normalize(`${card.dataset.search} ${card.textContent}`);
+          const matches = query.split(/\s+/).every((word) => text.includes(word));
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+
+        clearButton.hidden = query.length === 0;
+        emptyState.hidden = visible !== 0;
+        status.textContent = query ? `${visible} dari ${cards.length} jobsheet ditemukan.` : `Menampilkan ${cards.length} jobsheet.`;
+      };
+
+      input.addEventListener("input", filterCards);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && input.value) {
+          input.value = "";
+          filterCards();
+          event.preventDefault();
+        }
+      });
+      clearButton.addEventListener("click", () => {
+        input.value = "";
+        filterCards();
+        input.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
