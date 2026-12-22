@@ -8,7 +8,7 @@
 | Kelas | ........................................................ |
 | Waktu | 4 × 45 menit |
 | Nama/NIS | ........................................................ |
-| Board | ESP32 DevKit V1, Arduino IDE, core ESP32 v3.x |
+| Board | ESP32 DevKit V1, Arduino IDE, core ESP32 v3.x (kode lolos kompilasi tanpa error/warning pada core 3.3.13 dan 4.0.0, Adafruit ADS1X15 2.6.2, PubSubClient 2.8; belum diuji di hardware) |
 | Versi pustaka | Adafruit ADS1X15 v2.5.0; PubSubClient v2.8.0 |
 | Topik praktikum | Transmitter 2-wire 4–20 mA, ADS1115, dan MQTT |
 

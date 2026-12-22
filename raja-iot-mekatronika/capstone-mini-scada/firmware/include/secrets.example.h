@@ -13,5 +13,3 @@
 
 #define OTA_HOSTNAME "mini-pabrik-konveyor1"
 #define OTA_PASSWORD "ganti_password_ota"
-
-#define FW_VERSION "1.0.0"

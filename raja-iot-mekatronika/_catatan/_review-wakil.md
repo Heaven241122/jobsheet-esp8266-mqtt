@@ -299,3 +299,5 @@ Semua temuan di dokumen ini sudah ditindaklanjuti dan diverifikasi ulang oleh ke
 Keputusan tambahan ketua: panggilan `setTimeout()` pada `WiFiClient` dihapus di semua file karena satuannya ambigu di core 3.x; cukup `mqtt.setSocketTimeout(2)` (pasti detik).
 
 **Belum dilakukan:** kompilasi (Arduino IDE / `pio run`), `pytest`, `docker compose up`, dan uji hardware. Mesin penyusun tidak punya alat-alat tersebut.
+
+**Pembaruan 22 Desember 2026 (setelah alat terpasang):** JS-M01–M05 lolos kompilasi tanpa error/warning pada core esp32 3.3.13 dan 4.0.0; firmware capstone `pio run` SUCCESS; simulator `pytest` 19 passed. Kompilasi menemukan dan memperbaiki 2 masalah baru: `enum HasilBlok` di JS-M05 harus dideklarasikan sebelum fungsi pertama (prototipe otomatis Arduino IDE), dan `++`/`--` pada variabel volatile di JS-M04 (usang di C++20). `FW_VERSION` dipindah dari `secrets.example.h` ke `config.h`. Docker dan uji hardware belum.

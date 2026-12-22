@@ -261,9 +261,17 @@ berada di daftar I/O aman.
 
 ## Keterbatasan & catatan uji
 
-- **Belum dikompilasi/di-flash di mesin ini** (tidak ada `pio`, papan ESP32,
-  maupun Python/Docker di mesin penulisan). Jalankan `pio run` dan `pytest -q`
-  di mesin Anda; perbaiki jika ada perbedaan API pustaka.
+- **Sudah lolos kompilasi** (Desember 2026): `pio run` → `[SUCCESS]`,
+  RAM 16,0 %, Flash 76,0 % (framework arduino-esp32 3.3.13). `pytest -q` di
+  `simulator/` → **19 passed**. Firmware **belum di-flash ke papan ESP32 asli**.
+- **Windows: `pio run` pertama bisa gagal saat mengekstrak framework** dengan
+  `FileNotFoundError` pada path yang sangat panjang (lebih dari 260 karakter,
+  folder `espressif__esp_matter`). Penyebabnya batas panjang path Windows.
+  Pilih salah satu:
+  1. Aktifkan *long paths* (butuh admin, lalu restart):
+     `reg add HKLM\SYSTEM\CurrentControlSet\Control\FileSystem /v LongPathsEnabled /t REG_DWORD /d 1 /f`
+  2. Atau pakai folder PlatformIO yang pendek sebelum `pio run`:
+     `$env:PLATFORMIO_CORE_DIR = "C:\pio"` (PowerShell).
 - **Stack Docker belum dijalankan di mesin ini**; verifikasi `docker compose
   up -d --build`, provisioning Grafana, dan build Node-RED (mengunduh
   `node-red-dashboard@3.6.5`).

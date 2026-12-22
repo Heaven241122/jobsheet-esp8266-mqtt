@@ -2,6 +2,9 @@
 
 #include <Arduino.h>
 
+// Versi firmware (bukan rahasia, jadi disimpan di sini, bukan di secrets.h).
+#define FW_VERSION "1.0.0"
+
 // Peta pin standar DevKit V1 (ESP32-WROOM-32):
 // I2C SDA21 SCL22; UART2 RX16 TX17; SPI VSPI MOSI23 MISO19 SCK18 CS25;
 // I/O aman 4,13,25,26,27,32,33; input saja 34,35,36,39 (pull-up eksternal).

@@ -25,18 +25,31 @@ Semua jobsheet seri M dan capstone memakai aturan yang sama, sehingga bisa digab
 - **Topik MQTT:** `pabrik/<area>/<perangkat>/<jenis>`, dengan `jenis` = `telemetry`, `state`, `cmd`, `alarm`, atau `status`. `status` adalah LWT *retained* (`online`/`offline`).
 - **Payload JSON** minimal berisi `ts_ms` dan `quality` (`good`/`fault`).
 - **Broker** selalu memakai akun dan kata sandi (`allow_anonymous false`).
-- **Board:** ESP32 DevKit V1, Arduino core 3.x. Peta pin standar: I2C 21/22, UART2 16/17 (DE/RE di 4), SPI 23/19/18/25. GPIO 1, 3, 5, 12, 14 dan 15 tidak dipakai untuk motor atau relai.
+- **Board:** ESP32 DevKit V1, Arduino core 3.x (juga lolos kompilasi di 4.0.0). Peta pin standar: I2C 21/22, UART2 16/17 (DE/RE di 4), SPI 23/19/18/25. GPIO 1, 3, 5, 12, 14 dan 15 tidak dipakai untuk motor atau relai.
 
 Rinciannya ada di [`_catatan/_rencana.md`](_catatan/_rencana.md) bagian "Kontrak bersama".
 
 ## Status pengujian (baca ini dulu)
 
-Semua materi ini **sudah diperiksa secara statis dan direview**, tetapi **belum dikompilasi dan belum diuji di hardware**. Komputer tempat materi disusun tidak punya Arduino CLI, PlatformIO, Python, maupun Docker. Sebelum dipakai mengajar:
+Hasil uji di komputer penyusun (22 Desember 2026):
 
-1. Kompilasi setiap kode jobsheet di Arduino IDE (core esp32 3.x) dan firmware capstone dengan `pio run`.
-2. Jalankan `pytest` di `capstone-mini-scada/simulator/` dan `docker compose up` untuk stack capstone.
+| Yang diuji | Hasil |
+|---|---|
+| Kode lengkap JS-M01–M05, dikompilasi dengan Arduino CLI pada **core esp32 3.3.13** | 5/5 lolos, **0 error, 0 warning** (flash 70–72 %) |
+| Kode yang sama pada **core esp32 4.0.0** (versi terbaru di Boards Manager) | 5/5 lolos, **0 error, 0 warning** (flash 74–76 %) |
+| Firmware capstone, `pio run` | `[SUCCESS]`, RAM 16,0 %, flash 76,0 % |
+| Simulator capstone, `pytest -q` | **19 passed** |
+| Stack Docker capstone (`docker compose up`) | **Belum diuji**: Docker belum terpasang |
+| Semua kode di papan ESP32 dan sensor asli | **Belum diuji** |
+
+Lolos kompilasi berarti kodenya benar secara bahasa dan pustaka, **bukan** berarti alatnya pasti bekerja. Sebelum dipakai mengajar:
+
+1. Flash ke papan ESP32 asli dan coba setiap jobsheet dengan alatnya.
+2. Jalankan `docker compose up` untuk stack capstone.
 3. Cocokkan alamat register XY-MD02 dan parameter sensor dengan datasheet unit yang kamu beli.
 4. Uji semua fungsi keselamatan (e-stop, limit, stall, putus kabel) **tanpa beban berbahaya** dulu.
+
+Di Windows, `pio run` pertama bisa gagal karena batas panjang path. Solusinya ada di [`capstone-mini-scada/README.md`](capstone-mini-scada/README.md) bagian "Keterbatasan & catatan uji".
 
 Catat hasilnya. Ini sekaligus menjadi bukti portofolio pertamamu.
 

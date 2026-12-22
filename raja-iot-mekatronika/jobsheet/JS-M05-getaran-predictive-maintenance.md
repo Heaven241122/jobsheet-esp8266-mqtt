@@ -9,7 +9,7 @@
 | Waktu | 4–6 × 45 menit |
 | Nama/NIS | ........................................................ |
 | Kelompok | ........................................................ |
-| Board | ESP32 DevKit V1, Arduino core ESP32 v3.x |
+| Board | ESP32 DevKit V1, Arduino core ESP32 v3.x (kode lolos kompilasi tanpa error/warning pada core 3.3.13 dan 4.0.0, arduinoFFT 2.0.4, PubSubClient 2.8; belum diuji di hardware) |
 | Area/perangkat MQTT | `lab` / `getaran1` |
 
 ## 2. Tujuan Praktikum
@@ -298,6 +298,14 @@ uint32_t sensorSebelumnya = 0;
 
 bool sensorSiap = false;
 uint8_t blokTelatBeruntun = 0;
+
+// Didefinisikan di atas semua fungsi karena Arduino IDE membuat prototipe fungsi
+// otomatis di bagian atas sketch; tipe yang dipakai prototipe harus sudah dikenal.
+enum HasilBlok {
+  BLOK_OK,          // 1024 sampel lengkap dengan jadwal tepat
+  BLOK_TELAT,       // satu slot terlewat (mis. tersela Wi-Fi); sensor sehat, blok dibuang
+  BLOK_I2C_GAGAL    // sensor tidak menjawab: ini fault sungguhan
+};
 bool hasilValid = false;
 float rmsGetaran = 0.0;
 float frekuensiDominan = 0.0;
@@ -360,12 +368,6 @@ bool bacaPercepatanZ(float& percepatanG) {
   percepatanG = (float)zMentah / LSB_PER_G;
   return true;
 }
-
-enum HasilBlok {
-  BLOK_OK,          // 1024 sampel lengkap dengan jadwal tepat
-  BLOK_TELAT,       // satu slot terlewat (mis. tersela Wi-Fi); sensor sehat, blok dibuang
-  BLOK_I2C_GAGAL    // sensor tidak menjawab: ini fault sungguhan
-};
 
 HasilBlok ambilBlokSampel() {
   uint32_t jadwalBerikutnya = micros();

@@ -9,7 +9,7 @@
 | Waktu | 6 × 45 menit |
 | Nama/NIS | ........................................................ |
 | Prefix perangkat MQTT | `pabrik/lab/stepper1` |
-| Versi perangkat lunak acuan | Arduino core esp32 **3.0.7** (keluarga 3.x), AccelStepper **1.61**, PubSubClient **2.8**, ArduinoJson **7.2.0** |
+| Versi perangkat lunak acuan | Arduino core esp32 keluarga **3.x**, AccelStepper, PubSubClient **2.8**, ArduinoJson **7.x**. Kode lolos kompilasi tanpa error/warning pada core **3.3.13** dan **4.0.0** dengan AccelStepper 1.64 dan ArduinoJson 7.4.3 (Desember 2026); belum diuji di hardware |
 
 ## 2. Tujuan Praktikum
 
@@ -118,7 +118,7 @@ Jika broker atau Wi-Fi terputus saat motor sedang bergerak (`RUN`/`HOMING`), fir
 
 | No | Nama | Jumlah | Keterangan |
 |---:|---|---:|---|
-| 1 | ESP32 DevKit V1 | 1 | ESP32-WROOM-32, Arduino core esp32 3.0.7 |
+| 1 | ESP32 DevKit V1 | 1 | ESP32-WROOM-32, Arduino core esp32 3.x |
 | 2 | Driver A4988 | 1 | Dapat diganti TMC2208 mode STEP/DIR |
 | 3 | Motor NEMA17 | 1 | Dua fase, diketahui arus ratingnya |
 | 4 | Catu 12 VDC | 1 | Arus sesuai motor, dengan pembatas arus/sekring |
@@ -182,7 +182,7 @@ STEP/DIR/EN memakai GPIO26/27/25, sehingga tidak menggunakan GPIO1/3 untuk UART0
 
 ### A. Menyiapkan perangkat lunak dan Mosquitto ber-autentikasi
 
-1. Pasang Arduino IDE dan paket board **esp32 by Espressif Systems versi 3.0.7** (keluarga core esp32 3.x) melalui Boards Manager.
+1. Pasang Arduino IDE dan paket board **esp32 by Espressif Systems** keluarga 3.x (teruji kompilasi pada 3.3.13; versi 4.0.0 juga lolos) melalui Boards Manager.
 2. Pilih **Tools → Board → esp32 → ESP32 Dev Module**, kemudian pilih port board dan Serial Monitor 115200 baud.
 3. Melalui Library Manager, pasang:
    - **AccelStepper versi 1.61** karya Mike McCauley,

@@ -136,7 +136,7 @@ MQTT menggunakan pola publish–subscribe dengan prefix `pabrik/lab/motordc1`. E
 | 12 | Router WiFi 2,4 GHz | 1 | Satu jaringan lokal untuk ESP32 dan komputer |
 | 13 | Dudukan motor dan beban latihan | 1 | Motor terpasang kuat; beban tidak mudah terlepas |
 
-Gunakan **Arduino core esp32 3.x**, **PubSubClient 2.8.x**, dan **ArduinoJson 7.3.x** dari Library Manager. PID diskret ditulis langsung tanpa pustaka.
+Gunakan **Arduino core esp32 3.x**, **PubSubClient 2.8.x**, dan **ArduinoJson 7.x** dari Library Manager. Kode lengkap lolos kompilasi tanpa error dan tanpa warning pada core 3.3.13 dan 4.0.0 dengan ArduinoJson 7.4.3 (Desember 2026); perilaku PID tetap harus diuji di motor asli. PID diskret ditulis langsung tanpa pustaka.
 
 ## Catatan Keselamatan
 
@@ -325,10 +325,11 @@ void IRAM_ATTR isrEncoder() {
   int b = gpio_get_level((gpio_num_t)PIN_ENCODER_B);
 
   portENTER_CRITICAL_ISR(&muxEncoder);
+  // Ditulis sebagai assignment karena ++/-- pada variabel volatile usang di C++20.
   if (a == b) {
-    hitunganEncoder--;
+    hitunganEncoder = hitunganEncoder - 1;
   } else {
-    hitunganEncoder++;
+    hitunganEncoder = hitunganEncoder + 1;
   }
   portEXIT_CRITICAL_ISR(&muxEncoder);
 }

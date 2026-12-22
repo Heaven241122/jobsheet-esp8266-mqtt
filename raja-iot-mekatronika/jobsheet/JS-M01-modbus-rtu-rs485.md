@@ -124,7 +124,7 @@ Contoh telemetry dengan dua nilai ukur:
 | 11 | Router Wi-Fi 2,4 GHz | 1 | Satu jaringan dengan komputer broker |
 | 12 | Multimeter | 1 | Pemeriksaan catu dan terminasi saat daya mati |
 
-Versi acuan praktikum: **Arduino core esp32 v3.x, ModbusMaster v2.0.1, dan PubSubClient v2.8**. Modul **RS-485 TTL auto-direction 3,3 V** juga dapat digunakan tanpa DE/RE.
+Versi acuan praktikum: **Arduino core esp32 v3.x, ModbusMaster v2.0.1, dan PubSubClient v2.8**. Kode lengkap di bagian 7 **sudah lolos kompilasi tanpa error dan tanpa warning** (Desember 2026) pada core esp32 **3.3.13** dan **4.0.0** dengan ModbusMaster 2.0.1 dan PubSubClient 2.8. Uji di hardware tetap perlu dilakukan sendiri. Modul **RS-485 TTL auto-direction 3,3 V** juga dapat digunakan tanpa DE/RE.
 
 Sensor utama adalah XY-MD02. **PZEM-016 hanya opsional untuk latihan lanjutan** karena berhubungan dengan **220 VAC**; pemasangannya memerlukan guru/teknisi, isolasi yang sesuai, dan prosedur keselamatan listrik.
 
