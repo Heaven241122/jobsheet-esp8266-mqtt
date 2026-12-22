@@ -1,0 +1,6 @@
+{
+  "mqtt_broker_1": {
+    "user": "pabrik",
+    "password": "ganti_password_anda"
+  }
+}

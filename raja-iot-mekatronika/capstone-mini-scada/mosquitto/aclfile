@@ -1,0 +1,17 @@
+# Contoh ACL Mosquitto (dipakai lewat acl_file di mosquitto.conf).
+# Dengan acl_file aktif, topik yang tidak diizinkan otomatis ditolak.
+
+# Pengguna utama: dashboard, simulator, firmware, dan Telegraf pada contoh ini.
+user pabrik
+topic readwrite pabrik/#
+
+# Contoh user read-only khusus Telegraf (opsional):
+# 1) tambahkan user telegraf di password file:
+#    docker run --rm -v "${PWD}/mosquitto:/mosquitto/config" eclipse-mosquitto:2.0.20 \
+#      mosquitto_passwd -b /mosquitto/config/passwd telegraf "PASSWORD_TELEGRAF"
+# 2) isi MQTT_USER=telegraf MQTT_PASS=... pada service telegraf di .env
+# user telegraf
+# topic read pabrik/konveyor1/esp32/state
+# topic read pabrik/konveyor1/esp32/telemetry
+# topic read pabrik/konveyor1/esp32/alarm
+# topic read pabrik/plc1/cp1e/#

@@ -1,0 +1,13 @@
+.env
+mosquitto/passwd
+nodered/flows_cred.json
+nodered/.flows.json.backup
+nodered/.config.runtime.json
+nodered/.flows_cred.json.backup
+nodered/node_modules/
+firmware/.pio/
+firmware/include/secrets.h
+simulator/.venv/
+simulator/__pycache__/
+simulator/tests/__pycache__/
+.pytest_cache/
