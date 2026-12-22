@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 495" width="980" height="495" role="img"><title>ESP8266 atau ESP32?</title><desc>Jawab dari atas; berhenti pada &#x27;ya&#x27; pertama</desc>
+<defs><marker id="a2563EB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2563EB"/></marker><marker id="a16A34A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#16A34A"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#DC2626"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#D97706"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#7C3AED"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#475569"/></marker><marker id="a0891B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#0891B2"/></marker></defs>
+<rect x="3" y="3" width="974" height="489" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><rect x="20" y="18" width="6" height="42" rx="3" fill="#2563EB"/>
+<text x="36" y="37" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">ESP8266 atau ESP32?</text>
+<text x="36" y="57" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Jawab dari atas; berhenti pada &#x27;ya&#x27; pertama</text>
+<polyline points="290,433 290,457 640,457" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<text x="302" y="451" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">tidak (harus beli papan baru)</text>
+<rect x="642" y="442" width="290" height="36" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="787" y="462" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0891B2" text-anchor="middle">ESP32-C3</text>
+<rect x="40" y="85" width="500" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="60" y="117" font-family="'Segoe UI',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="start">1. Butuh Bluetooth, kamera, atau audio serius?</text>
+<polyline points="540,111 640,111" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a7C3AED)" />
+<text x="588" y="103" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle">ya</text>
+<rect x="642" y="85" width="290" height="52" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="787" y="117" font-family="'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#7C3AED" text-anchor="middle">ESP32 / ESP32-S3</text>
+<polyline points="290,137 290,159" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<text x="302" y="153" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">tidak</text>
+<rect x="40" y="159" width="500" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="60" y="191" font-family="'Segoe UI',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="start">2. Butuh banyak pin analog atau lebih dari ~9 GPIO?</text>
+<polyline points="540,185 640,185" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a7C3AED)" />
+<text x="588" y="177" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle">ya</text>
+<rect x="642" y="159" width="290" height="52" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="787" y="191" font-family="'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#7C3AED" text-anchor="middle">ESP32</text>
+<polyline points="290,211 290,233" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<text x="302" y="227" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">tidak</text>
+<rect x="40" y="233" width="500" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="60" y="265" font-family="'Segoe UI',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="start">3. Produk baru untuk dijual / umur panjang?</text>
+<polyline points="540,259 640,259" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0891B2)" />
+<text x="588" y="251" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#0891B2" text-anchor="middle">ya</text>
+<rect x="642" y="233" width="290" height="52" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="787" y="265" font-family="'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#0891B2" text-anchor="middle">ESP32-C2 / C3 / C6</text>
+<polyline points="290,285 290,307" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<text x="302" y="301" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">tidak</text>
+<rect x="40" y="307" width="500" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="60" y="339" font-family="'Segoe UI',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="start">4. Data sensitif, perlu secure boot &amp; enkripsi flash?</text>
+<polyline points="540,333 640,333" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0891B2)" />
+<text x="588" y="325" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#0891B2" text-anchor="middle">ya</text>
+<rect x="642" y="307" width="290" height="52" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="787" y="339" font-family="'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#0891B2" text-anchor="middle">Keluarga ESP32</text>
+<polyline points="290,359 290,381" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<text x="302" y="375" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">tidak</text>
+<rect x="40" y="381" width="500" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="60" y="413" font-family="'Segoe UI',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="start">5. Papan sudah ada, proyek belajar / rumah sederhana?</text>
+<polyline points="540,407 640,407" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a16A34A)" />
+<text x="588" y="399" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#16A34A" text-anchor="middle">ya</text>
+<rect x="642" y="381" width="290" height="52" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+<text x="787" y="413" font-family="'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#16A34A" text-anchor="middle">ESP8266 - gas!</text>
+</svg>

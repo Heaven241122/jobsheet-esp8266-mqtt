@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" role="img"><title>Apa yang Terjadi Saat ESP8266 Menyala</title><desc>Tiga pin &#x27;strapping&#x27; dibaca sesaat setelah reset dan menentukan mode boot</desc>
+<defs><marker id="a2563EB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2563EB"/></marker><marker id="a16A34A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#16A34A"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#DC2626"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#D97706"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#7C3AED"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#475569"/></marker><marker id="a0891B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#0891B2"/></marker></defs>
+<rect x="3" y="3" width="974" height="434" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><rect x="20" y="18" width="6" height="42" rx="3" fill="#2563EB"/>
+<text x="36" y="37" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Apa yang Terjadi Saat ESP8266 Menyala</text>
+<text x="36" y="57" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Tiga pin &#x27;strapping&#x27; dibaca sesaat setelah reset dan menentukan mode boot</text>
+<rect x="30" y="180" width="150" height="90" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="105.0" y="221.5" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Daya masuk /</text>
+<text x="105.0" y="238.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">tombol RST</text>
+<rect x="230" y="165" width="200" height="120" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="330.0" y="204.5" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Baca 3 pin</text>
+<text x="330.0" y="221.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">GPIO15 (D8)</text>
+<text x="330.0" y="238.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">GPIO0 (D3)</text>
+<text x="330.0" y="255.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">GPIO2 (D4)</text>
+<polyline points="180,225 230,225" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<polyline points="430,225 470,225 470,112 500,112" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a16A34A)" />
+<rect x="500" y="78" width="450" height="68" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+<text x="520" y="106" font-family="'Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#16A34A" text-anchor="start">Mode normal</text>
+<text x="520" y="129" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#0F172A" text-anchor="start">menjalankan program dari flash</text>
+<text x="935" y="106" font-family="Consolas,'Courier New',monospace" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">15=LOW  0=HIGH  2=HIGH</text>
+<polyline points="430,225 470,225 470,190 500,190" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aD97706)" />
+<rect x="500" y="156" width="450" height="68" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+<text x="520" y="184" font-family="'Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#D97706" text-anchor="start">Mode unggah (UART)</text>
+<text x="520" y="207" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#0F172A" text-anchor="start">tombol FLASH ditahan saat reset</text>
+<text x="935" y="184" font-family="Consolas,'Courier New',monospace" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">15=LOW  0=LOW  2=HIGH</text>
+<polyline points="430,225 470,225 470,268 500,268" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aDC2626)" />
+<rect x="500" y="234" width="450" height="68" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" />
+<text x="520" y="262" font-family="'Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#DC2626" text-anchor="start">Gagal boot</text>
+<text x="520" y="285" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#0F172A" text-anchor="start">bukan mode yang sah: periksa beban di D4</text>
+<text x="935" y="262" font-family="Consolas,'Courier New',monospace" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">15=LOW  2=LOW</text>
+<polyline points="430,225 470,225 470,346 500,346" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aDC2626)" />
+<rect x="500" y="312" width="450" height="68" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" />
+<text x="520" y="340" font-family="'Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#DC2626" text-anchor="start">Mode SDIO</text>
+<text x="520" y="363" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#0F172A" text-anchor="start">program tidak jalan: papan tampak mati</text>
+<text x="935" y="340" font-family="Consolas,'Courier New',monospace" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">15=HIGH</text>
+<text x="490" y="412" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#DC2626" text-anchor="middle">Relay atau tombol yang salah tempat di D3, D4, atau D8 adalah penyebab klasik &#x27;NodeMCU tidak mau boot&#x27;.</text>
+</svg>

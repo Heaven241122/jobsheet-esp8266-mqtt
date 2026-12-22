@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img"><title>Peta Flash 4 MB dan Cara Kerja OTA</title><desc>Contoh tata letak 4MB (FS:2MB, OTA:~1019KB)  -  tidak berskala</desc>
+<defs><marker id="a2563EB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2563EB"/></marker><marker id="a16A34A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#16A34A"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#DC2626"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#D97706"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#7C3AED"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#475569"/></marker><marker id="a0891B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#0891B2"/></marker></defs>
+<rect x="3" y="3" width="974" height="394" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><rect x="20" y="18" width="6" height="42" rx="3" fill="#2563EB"/>
+<text x="36" y="37" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Peta Flash 4 MB dan Cara Kerja OTA</text>
+<text x="36" y="57" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Contoh tata letak 4MB (FS:2MB, OTA:~1019KB)  -  tidak berskala</text>
+<rect x="30" y="95" width="250" height="85" rx="0" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="155.0" y="132" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Program aktif</text>
+<text x="155.0" y="155" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle">maks. ~1 MB</text>
+<rect x="280" y="95" width="250" height="85" rx="0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+<text x="405.0" y="132" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Ruang OTA</text>
+<text x="405.0" y="155" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle">program baru ditampung</text>
+<rect x="530" y="95" width="300" height="85" rx="0" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+<text x="680.0" y="132" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">LittleFS 2 MB</text>
+<text x="680.0" y="155" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle">web, pengaturan, log</text>
+<rect x="830" y="95" width="120" height="85" rx="0" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="890.0" y="132" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">EEPROM + SDK</text>
+<text x="890.0" y="155" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="middle">sektor akhir</text>
+<rect x="30" y="225" width="209" height="80" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+<text x="134.5" y="261.5" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">1. Unduh</text>
+<text x="134.5" y="278.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">program baru masuk ruang OTA</text>
+<polyline points="239,265 267,265" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<rect x="267" y="225" width="209" height="80" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="371.5" y="261.5" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">2. Periksa</text>
+<text x="371.5" y="278.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">MD5 / tanda tangan dicek</text>
+<polyline points="476,265 504,265" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<rect x="504" y="225" width="209" height="80" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.8" />
+<text x="608.5" y="261.5" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">3. Reboot</text>
+<text x="608.5" y="278.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">bootloader (eboot) bekerja</text>
+<polyline points="713,265 741,265" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<rect x="741" y="225" width="209" height="80" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="845.5" y="261.5" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">4. Salin</text>
+<text x="845.5" y="278.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">menimpa program lama</text>
+<text x="490" y="350" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#DC2626" text-anchor="middle">Program harus muat di KEDUA ruang. Sketch 700 KB pada flash 1 MB (ESP-01S) praktis tidak bisa OTA biasa.</text>
+<text x="490" y="374" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">Tidak ada rollback otomatis: uji program di satu perangkat sebelum menyebarkannya.</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" role="img"><title>ESP8266 dalam Sistem IoT</title><desc>Jalur data naik (sensor ke dasbor) dan jalur perintah turun (dasbor ke aktuator)</desc>
+<defs><marker id="a2563EB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2563EB"/></marker><marker id="a16A34A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#16A34A"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#DC2626"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#D97706"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#7C3AED"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#475569"/></marker><marker id="a0891B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#0891B2"/></marker></defs>
+<rect x="3" y="3" width="974" height="424" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><rect x="20" y="18" width="6" height="42" rx="3" fill="#2563EB"/>
+<text x="36" y="37" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">ESP8266 dalam Sistem IoT</text>
+<text x="36" y="57" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Jalur data naik (sensor ke dasbor) dan jalur perintah turun (dasbor ke aktuator)</text>
+<rect x="30" y="110" width="150" height="80" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+<text x="105.0" y="146.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Sensor</text>
+<text x="105.0" y="163.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">suhu, gerak, jarak</text>
+<rect x="30" y="250" width="150" height="80" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" />
+<text x="105.0" y="286.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Aktuator</text>
+<text x="105.0" y="303.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">relay, LED, motor</text>
+<rect x="240" y="165" width="160" height="110" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="320.0" y="208.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">ESP8266</text>
+<text x="320.0" y="225.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">baca, olah,</text>
+<text x="320.0" y="242.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">kirim, jalankan</text>
+<rect x="455" y="165" width="130" height="110" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="520.0" y="216.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Router WiFi</text>
+<text x="520.0" y="233.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">2,4 GHz</text>
+<rect x="625" y="165" width="125" height="110" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+<text x="687.5" y="208.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Broker MQTT</text>
+<text x="687.5" y="225.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">Mosquitto</text>
+<text x="687.5" y="242.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">(lokal / cloud)</text>
+<rect x="800" y="175" width="150" height="90" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="875.0" y="216.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Node-RED</text>
+<text x="875.0" y="233.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">dasbor + logika</text>
+<rect x="800" y="85" width="150" height="50" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="875.0" y="115.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Database</text>
+<rect x="800" y="305" width="150" height="50" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="875.0" y="335.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Notifikasi</text>
+<polyline points="180,150 210,150 210,195 240,195" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a16A34A)" />
+<polyline points="240,245 210,245 210,290 180,290" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aDC2626)" />
+<polyline points="400,220 455,220" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a7C3AED)" marker-start="url(#a7C3AED)" />
+<polyline points="585,220 625,220" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a7C3AED)" marker-start="url(#a7C3AED)" />
+<polyline points="750,220 800,220" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0891B2)" marker-start="url(#a0891B2)" />
+<polyline points="875,175 875,135" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0891B2)" />
+<polyline points="875,265 875,305" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a0891B2)" />
+<text x="490" y="395" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#DC2626" text-anchor="middle">Prinsip penting: fungsi inti (misalnya mematikan pompa) harus tetap jalan walau WiFi, broker, atau internet putus.</text>
+</svg>

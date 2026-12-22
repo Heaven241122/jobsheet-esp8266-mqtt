@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img"><title>Siklus Hidup Sensor Bertenaga Baterai</title><desc>Bangun sebentar, kerja cepat, lalu tidur lama</desc>
+<defs><marker id="a2563EB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2563EB"/></marker><marker id="a16A34A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#16A34A"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#DC2626"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#D97706"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#7C3AED"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#475569"/></marker><marker id="a0891B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#0891B2"/></marker></defs>
+<rect x="3" y="3" width="974" height="394" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><rect x="20" y="18" width="6" height="42" rx="3" fill="#2563EB"/>
+<text x="36" y="37" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Siklus Hidup Sensor Bertenaga Baterai</text>
+<text x="36" y="57" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Bangun sebentar, kerja cepat, lalu tidur lama</text>
+<rect x="30" y="110" width="160" height="85" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.8" />
+<text x="110.0" y="149.0" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Tidur</text>
+<text x="110.0" y="166.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">chip ~20 uA</text>
+<polyline points="190,152 218,152" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<rect x="218" y="110" width="160" height="85" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="298.0" y="149.0" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Bangun</text>
+<text x="298.0" y="166.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">D0 menarik RST</text>
+<polyline points="378,152 406,152" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<rect x="406" y="110" width="160" height="85" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+<text x="486.0" y="149.0" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Baca sensor</text>
+<text x="486.0" y="166.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">sebelum WiFi</text>
+<polyline points="566,152 594,152" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<rect x="594" y="110" width="160" height="85" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+<text x="674.0" y="149.0" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Sambung WiFi</text>
+<text x="674.0" y="166.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">IP statis = cepat</text>
+<polyline points="754,152 782,152" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<rect x="782" y="110" width="160" height="85" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="862.0" y="149.0" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Kirim data</text>
+<text x="862.0" y="166.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">MQTT / ESP-NOW</text>
+<polyline points="862,195 862,235 110,235 110,195" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" />
+<text x="486" y="228" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">ESP.deepSleep(...) : program mulai lagi dari setup()</text>
+<rect x="30" y="262" width="920" height="110" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="50" y="288" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">Contoh hitungan: bangun 3 detik (rata-rata 80 mA) tiap 15 menit, baterai 2500 mAh dengan 80% terpakai</text>
+<text x="50" y="316" font-family="'Segoe UI',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#0F172A" text-anchor="start">Chip polos + regulator hemat  : (80 x 3 / 900) + 0,03 = 0,297 mA  -&gt;  2000 / 0,297 = 6730 jam = sekitar 280 hari</text>
+<text x="50" y="342" font-family="'Segoe UI',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#0F172A" text-anchor="start">Papan NodeMCU (tidur ~8 mA)    : (80 x 3 / 900) + 8 = 8,27 mA  -&gt;  2000 / 8,27 = 242 jam = sekitar 10 hari</text>
+<text x="50" y="363" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Teoretis: self-discharge, regulator, dan sinyal buruk akan memangkas hasil nyata.</text>
+</svg>

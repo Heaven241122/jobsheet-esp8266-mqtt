@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" role="img"><title>Isi Perut ESP8266EX</title><desc>Diagram blok sederhana berdasarkan datasheet Espressif</desc>
+<defs><marker id="a2563EB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#2563EB"/></marker><marker id="a16A34A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#16A34A"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#DC2626"/></marker><marker id="aD97706" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#D97706"/></marker><marker id="a7C3AED" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#7C3AED"/></marker><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#475569"/></marker><marker id="a0891B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#0891B2"/></marker></defs>
+<rect x="3" y="3" width="974" height="554" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><rect x="20" y="18" width="6" height="42" rx="3" fill="#2563EB"/>
+<text x="36" y="37" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Isi Perut ESP8266EX</text>
+<text x="36" y="57" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Diagram blok sederhana berdasarkan datasheet Espressif</text>
+<rect x="170" y="85" width="640" height="400" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+<text x="490" y="112" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#2563EB" text-anchor="middle">SATU CHIP ESP8266EX (QFN32, 5 x 5 mm)</text>
+<rect x="195" y="135" width="180" height="110" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="285.0" y="178.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Radio 2,4 GHz</text>
+<text x="285.0" y="195.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">penguat TX/RX, balun,</text>
+<text x="285.0" y="212.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">sakelar antena</text>
+<rect x="400" y="135" width="180" height="110" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+<text x="490.0" y="178.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">MAC + Baseband</text>
+<text x="490.0" y="195.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">802.11 b/g/n</text>
+<text x="490.0" y="212.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">WPA/WPA2</text>
+<rect x="605" y="135" width="180" height="110" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8" />
+<text x="695.0" y="178.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">CPU L106 32-bit</text>
+<text x="695.0" y="195.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">80 / 160 MHz</text>
+<text x="695.0" y="212.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">tanpa FPU</text>
+<rect x="195" y="275" width="180" height="85" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+<text x="285.0" y="305.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">SRAM + cache</text>
+<text x="285.0" y="322.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">program dibaca dari</text>
+<text x="285.0" y="339.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">flash lewat cache</text>
+<rect x="400" y="275" width="180" height="85" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+<text x="490.0" y="305.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">RTC + 512 B</text>
+<text x="490.0" y="322.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">tetap hidup saat</text>
+<text x="490.0" y="339.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">deep sleep</text>
+<rect x="605" y="275" width="180" height="85" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="1.8" />
+<text x="695.0" y="305.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Manajemen daya</text>
+<text x="695.0" y="322.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">modem/light/deep</text>
+<text x="695.0" y="339.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">sleep</text>
+<rect x="195" y="385" width="590" height="80" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.8" />
+<text x="490.0" y="421.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Periferal</text>
+<text x="490.0" y="438.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">GPIO  -  SPI/HSPI  -  UART x2  -  I2S  -  SDIO  -  ADC 10-bit x1  -  PWM &amp; I2C (software)</text>
+<rect x="20" y="145" width="110" height="90" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" />
+<text x="75.0" y="186.5" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Antena</text>
+<text x="75.0" y="203.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">di PCB / luar</text>
+<polyline points="130,190 195,190" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aDC2626)" marker-start="url(#aDC2626)" />
+<rect x="850" y="145" width="110" height="90" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" />
+<text x="905.0" y="178.0" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Kristal</text>
+<text x="905.0" y="195.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">26 MHz</text>
+<text x="905.0" y="212.0" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">(umumnya)</text>
+<polyline points="850,190 785,190" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aD97706)" />
+<rect x="20" y="275" width="110" height="85" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" />
+<text x="75.0" y="305.5" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Flash SPI</text>
+<text x="75.0" y="322.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">program + data</text>
+<text x="75.0" y="339.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">maks. 16 MB</text>
+<polyline points="130,318 195,318" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a16A34A)" marker-start="url(#a16A34A)" />
+<rect x="850" y="275" width="110" height="85" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" />
+<text x="905.0" y="305.5" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Catu 3,3 V</text>
+<text x="905.0" y="322.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">2,5 - 3,6 V</text>
+<text x="905.0" y="339.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">&gt;= 500 mA</text>
+<polyline points="850,318 785,318" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aDC2626)" />
+<rect x="850" y="385" width="110" height="80" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.8" />
+<text x="905.0" y="421.5" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Dunia luar</text>
+<text x="905.0" y="438.5" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">sensor, relay</text>
+<polyline points="850,425 785,425" fill="none" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a475569)" marker-start="url(#a475569)" />
+<text x="490" y="520" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#DC2626" text-anchor="middle">Flash berada di LUAR chip: karena itu GPIO6-GPIO11 sudah terpakai dan tidak boleh diganggu.</text>
+</svg>
