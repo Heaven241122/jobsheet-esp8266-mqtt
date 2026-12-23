@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pemilih Racikan IoT untuk guru SMK: jawab 6 pertanyaan, dapat rekomendasi broker, jaringan, pola P1-P12, peringatan keselamatan, dan diagram SVG. Offline, jalan dari file://.">
+  <meta name="theme-color" content="#0a0e14">
+  <title>Pemilih Racikan IoT — Laboratorium IoT SMK</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0e14;
+      --panel: #0f1621;
+      --panel-2: #111c2a;
+      --line: #263548;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --text: #e6edf3;
+      --muted: #9aabc0;
+      --mono: Consolas, "Cascadia Code", "SFMono-Regular", "Courier New", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(34, 211, 238, .09), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(167, 139, 250, .07), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-underline-offset: .22em; }
+    a:hover { color: #67e8f9; }
+    button { font: inherit; }
+    button, a, input, summary { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; z-index: 100; top: 10px; left: 10px; padding: 10px 16px;
+      background: var(--green); color: #06130f; font-weight: 700;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .shell { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; z-index: 20; top: 0;
+      border-bottom: 1px solid rgba(38, 53, 72, .9);
+      background: rgba(10, 14, 20, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 13px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; text-decoration: none; }
+    .brand-mark {
+      display: grid; width: 34px; height: 34px; place-items: center;
+      border: 1px solid rgba(34, 211, 238, .45); border-radius: 8px;
+      background: rgba(34, 211, 238, .1); color: var(--cyan);
+      font-size: 11px; letter-spacing: .04em;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--cyan); }
+    main { padding-bottom: 40px; }
+    .hero { padding: 34px 0 16px; }
+    .kicker { margin: 0 0 8px; color: var(--cyan); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4.2vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
+    h1 span { color: var(--green); }
+    .lead { max-width: 76ch; margin: 0 0 16px; color: var(--muted); }
+    .rings { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .rings li {
+      border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+      padding: 6px 11px; font-size: 12px; color: var(--text);
+    }
+    .rings li::before { content: "▸ "; color: var(--purple); }
+    .section { margin-top: 30px; }
+    .section h2 { margin: 0 0 10px; font-size: 19px; }
+    .inti-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: inti;
+    }
+    .inti-grid li {
+      counter-increment: inti; position: relative;
+      border: 1px solid var(--line); border-radius: 11px; background: var(--panel);
+      padding: 12px 12px 12px 42px; color: var(--muted); font-size: 12.5px;
+    }
+    .inti-grid li::before {
+      content: counter(inti); position: absolute; left: 12px; top: 12px;
+      display: grid; width: 20px; height: 20px; place-items: center;
+      border: 1px solid rgba(52, 211, 153, .5); border-radius: 6px;
+      background: rgba(52, 211, 153, .1); color: var(--green); font-size: 11px; font-weight: 700;
+    }
+    .inti-grid strong { color: var(--text); }
+    .layout {
+      display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      gap: 18px; align-items: start; margin-top: 14px;
+    }
+    .layout > * { min-width: 0; }
+    .panel {
+      border: 1px solid var(--line); border-radius: 14px;
+      background: linear-gradient(180deg, rgba(17, 28, 42, .92), rgba(15, 22, 33, .94));
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .28);
+    }
+    .form-panel { padding: 18px; }
+    .form-title { margin: 0 0 12px; font-size: 15px; }
+    .q { margin: 0; padding: 0 0 16px; border: 0; border-bottom: 1px dashed rgba(38, 53, 72, .8); min-width: 0; }
+    .q:last-child { border-bottom: 0; }
+    .q + .q { padding-top: 16px; }
+    .q legend { width: 100%; padding: 0; font-weight: 700; font-size: 14.5px; line-height: 1.4; }
+    .q-no {
+      display: inline-grid; min-width: 24px; height: 22px; place-items: center;
+      margin-right: 6px; border: 1px solid rgba(167, 139, 250, .5); border-radius: 6px;
+      background: rgba(167, 139, 250, .12); color: var(--purple); font-size: 11px;
+    }
+    .q-hint { margin: 5px 0 10px; color: var(--muted); font-size: 12.5px; }
+    .opsi { display: grid; gap: 8px; }
+    .opt { position: relative; display: block; cursor: pointer; }
+    .opt input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .opt-body {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--panel-2);
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .opt:hover .opt-body { border-color: #3f5a77; }
+    .opt input:checked + .opt-body {
+      border-color: var(--cyan); background: rgba(34, 211, 238, .08);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .35);
+    }
+    .opt input:focus-visible + .opt-body { outline: 3px solid var(--green); outline-offset: 2px; }
+    .mark {
+      flex: none; display: grid; width: 16px; height: 16px; margin-top: 3px;
+      place-items: center; border: 1.5px solid var(--muted); border-radius: 50%;
+    }
+    .mark::after {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan); transform: scale(0); transition: transform .12s ease;
+    }
+    .opt input:checked + .opt-body .mark { border-color: var(--cyan); }
+    .opt input:checked + .opt-body .mark::after { transform: scale(1); }
+    .opt-text { display: grid; gap: 2px; }
+    .opt-title { font-size: 13.5px; font-weight: 700; }
+    .opt-desc { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 40px; padding: 8px 14px; border: 1px solid var(--line);
+      border-radius: 9px; background: var(--panel-2); color: var(--text);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-primary { border-color: rgba(52, 211, 153, .55); background: rgba(52, 211, 153, .12); color: var(--green); }
+    .btn-ghost { background: transparent; }
+    .progress { margin-left: auto; color: var(--muted); font-size: 12px; }
+    .hasil { padding: 18px; }
+    .empty { border: 1px dashed var(--line); border-radius: 12px; padding: 22px; color: var(--muted); font-size: 13px; }
+    .empty strong { display: block; margin-bottom: 6px; color: var(--text); }
+    .prompt { color: var(--green); }
+    .hasil-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .hasil-head h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+    .card {
+      border: 1px solid var(--line); border-radius: 12px;
+      background: rgba(15, 22, 33, .72); padding: 14px; margin-top: 12px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: .01em; }
+    .card p { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
+    .broker-card { border-left: 3px solid var(--cyan); }
+    .broker-name { font-size: 16px; font-weight: 700; color: var(--text); }
+    .broker-detail { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .net-list, .pola-list, .alasan-list, .warn-list {
+      margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;
+    }
+    .net-item {
+      display: grid; gap: 3px; padding: 10px 11px;
+      border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2);
+    }
+    .net-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .net-name { font-weight: 700; font-size: 13.5px; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted); font-size: 10.5px;
+    }
+    .badge-utama { border-color: rgba(52, 211, 153, .55); color: var(--green); background: rgba(52, 211, 153, .1); }
+    .badge-alt { border-color: rgba(167, 139, 250, .5); color: var(--purple); background: rgba(167, 139, 250, .1); }
+    .net-desc { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+    .net-note { margin: 2px 0 0; color: var(--warn); font-size: 12px; }
+    .diagram-wrap {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: 10px;
+      background: #0b1119; padding: 8px;
+    }
+    .diagram-wrap svg { display: block; width: 100%; height: auto; }
+    .diagram-alur { margin-top: 8px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .diagram-alur strong { color: var(--text); }
+    .alasan-list li, .warn-list li {
+      position: relative; padding-left: 18px; color: var(--text);
+      font-size: 12.8px; line-height: 1.55;
+    }
+    .alasan-list li::before {
+      content: "›"; position: absolute; left: 2px; top: 0;
+      color: var(--green); font-weight: 700;
+    }
+    .warn-card { border-left: 3px solid var(--warn); background: rgba(251, 191, 36, .055); }
+    .warn-card h3 { color: var(--warn); }
+    .warn-list li::before {
+      content: "!"; position: absolute; left: 0; top: 2px;
+      display: grid; width: 13px; height: 13px; place-items: center;
+      border-radius: 50%; background: rgba(251, 191, 36, .2);
+      color: var(--warn); font-size: 10px; font-weight: 700;
+    }
+    .pola-item {
+      display: grid; grid-template-columns: auto 1fr; gap: 4px 10px;
+      align-items: start; padding: 9px 10px;
+      border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2);
+    }
+    .pola-kode {
+      grid-row: span 2; display: inline-grid; min-width: 38px; height: 24px;
+      place-items: center; border: 1px solid rgba(167, 139, 250, .5);
+      border-radius: 6px; background: rgba(167, 139, 250, .12);
+      color: var(--purple); font-size: 11.5px; font-weight: 700;
+    }
+    .pola-nama { font-size: 13px; font-weight: 700; }
+    .pola-alasan { color: var(--muted); font-size: 12.3px; line-height: 1.45; }
+    details { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    summary { cursor: pointer; color: var(--cyan); }
+    .arti-list {
+      display: grid; gap: 5px; margin: 8px 0 0; padding: 0; list-style: none;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .arti-list li { font-size: 12px; line-height: 1.45; }
+    .arti-kode { color: var(--purple); font-weight: 700; }
+    .jawab-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 6px 14px; margin: 0;
+    }
+    .jawab-list div { border-bottom: 1px dotted var(--line); padding: 4px 0; }
+    .jawab-list dt { color: var(--muted); font-size: 11px; }
+    .jawab-list dd { margin: 1px 0 0; font-size: 12.5px; }
+    .note { margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 12.3px; }
+    caption { caption-side: top; text-align: left; padding: 10px 12px; color: var(--muted); font-size: 12px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid rgba(38, 53, 72, .75); text-align: left; vertical-align: top; }
+    th { color: var(--cyan); background: rgba(17, 28, 42, .85); font-size: 11.5px; letter-spacing: .03em; }
+    tr:last-child td { border-bottom: 0; }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 700; }
+    .sumber-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 12.8px; }
+    .sumber-list li { border-left: 2px solid var(--line); padding-left: 10px; color: var(--muted); }
+    .sumber-list strong { color: var(--text); }
+    footer { margin-top: 28px; border-top: 1px solid var(--line); padding: 18px 0 26px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(1180px, calc(100% - 22px)); }
+      .nav { padding-block: 10px; }
+      .nav-links { display: none; }
+      .hero { padding-top: 22px; }
+      .panel { border-radius: 12px; }
+      .form-panel, .hasil { padding: 13px; }
+      .opt-body { padding: 9px 10px; }
+      .form-actions .btn { flex: 1 1 auto; }
+      .progress { flex-basis: 100%; margin-left: 0; }
+      .diagram-wrap svg { min-width: 600px; }
+      .card { padding: 12px; }
+      .hasil-head h2 { font-size: 18px; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --panel: #ffffff; --panel-2: #ffffff; --line: #9ca3af;
+        --text: #111827; --muted: #374151;
+        --cyan: #0e7490; --green: #047857; --purple: #5b21b6;
+        --warn: #92400e; --danger: #991b1b;
+      }
+      body { background: #ffffff !important; color: #111827 !important; font-size: 11pt; }
+      .site-header, .skip-link, .form-panel, .hero .rings, .no-print, footer, nav { display: none !important; }
+      .shell { width: 100%; }
+      .hero { padding: 0 0 8px; }
+      .layout { display: block; margin-top: 0; }
+      .panel { box-shadow: none; border-color: #6b7280; background: #ffffff; }
+      .hasil { border: 1px solid #6b7280; padding: 12px; }
+      .card { background: #ffffff; border-color: #9ca3af; break-inside: avoid; }
+      .broker-card { border-left-color: #0e7490; }
+      .warn-card { background: #fff7ed !important; border-left-color: #c2410c; }
+      .warn-card h3 { color: #7c2d12; }
+      .warn-list li::before { background: #fed7aa; color: #7c2d12; }
+      .net-item, .pola-item { background: #ffffff; border-color: #cbd5e1; break-inside: avoid; }
+      .badge-utama { color: #047857; background: #ecfdf5; border-color: #6ee7b7; }
+      .badge-alt { color: #5b21b6; background: #f5f3ff; border-color: #c4b5fd; }
+      .diagram-wrap { overflow: visible; background: #ffffff; border-color: #9ca3af; }
+      .diagram-wrap svg { min-width: 0; width: 100%; }
+      .diagram-wrap .box { fill: #ffffff !important; stroke: #111827 !important; }
+      .diagram-wrap .n-title { fill: #111827 !important; }
+      .diagram-wrap .n-sub { fill: #374151 !important; }
+      .diagram-wrap .edge-line { stroke: #374151 !important; }
+      .diagram-wrap .edge-pill { fill: #ffffff !important; }
+      .diagram-wrap .edge-label { fill: #111827 !important; }
+      .diagram-wrap .arrow { fill: #374151 !important; }
+      .section { margin-top: 20px; }
+      .sumber-list li { break-inside: avoid; }
+      a { color: #111827; text-decoration: underline; }
+      .tabel-section { break-before: page; }
+      @page { margin: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#form">Lewati ke pertanyaan</a>
+
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">IoT</span>
+        <span>Pemilih Racikan IoT</span>
+      </a>
+      <nav class="nav-links" aria-label="Tautan dokumen">
+        <a href="01-pola.md">01 Pola</a>
+        <a href="02-broker.md">02 Broker</a>
+        <a href="03-jaringan-akses.md">03 Jaringan</a>
+        <a href="04-ide-kreatif.md">04 Ide</a>
+        <a href="05-kombinasi-kasus.md">05 Kasus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="kicker">Pemilih racikan · offline · file://</p>
+      <h1>Racik IoT-mu <span>sendiri</span></h1>
+      <p class="lead">Jawab 6 pertanyaan tentang tempat memantau, jumlah perangkat, anggaran, daya, jarak, dan kendali. Halaman ini memilihkan broker, jalur jaringan, pola P1–P12, alasan, peringatan keselamatan, dan menggambar diagramnya. Semua dihitung di browser; tidak ada data yang dikirim.</p>
+      <ul class="rings" aria-label="Aturan wajib">
+        <li>Ada PLC: PLC tidak pernah dibuka ke internet</li>
+        <li>STOP lokal selalu menang</li>
+        <li>Kendali dari luar wajib TLS + autentikasi</li>
+        <li>Tailscale/cloudflared di PC/Raspberry Pi, bukan di ESP8266</li>
+      </ul>
+    </section>
+
+    <section class="section intinya-section" aria-labelledby="judul-inti">
+      <h2 id="judul-inti">Intinya</h2>
+      <ol class="inti-grid">
+        <li><strong>Mulai dari kebutuhan, bukan merek.</strong> Lokasi pantau, jumlah perangkat, daya, jarak, dan siapa yang boleh mengendalikan menentukan sisanya.</li>
+        <li><strong>Satu lokasi → Mosquitto lokal.</strong> Broker di PC/Raspberry Pi yang sama dengan perangkat; tidak perlu membuka port ke internet.</li>
+        <li><strong>Dari luar → TLS atau tunnel terautentikasi.</strong> Broker cloud dengan koneksi keluar ber-TLS, atau Mosquitto lokal lewat Tailscale/Cloudflare Tunnel.</li>
+        <li><strong>Ada PLC → tetap lokal.</strong> Lewat jembatan I/O optocoupler + ESP32; STOP lokal selalu menang; PLC tidak pernah dibuka ke internet.</li>
+        <li><strong>ESP8266/ESP32 hanya klien MQTT.</strong> Tailscale dan cloudflared dipasang di PC/Raspberry Pi, bukan di mikrokontroler.</li>
+      </ol>
+    </section>
+
+    <div class="layout">
+      <form id="form" class="panel form-panel" novalidate aria-labelledby="judul-form">
+        <p class="kicker" id="judul-form">6 pertanyaan</p>
+        <div id="pertanyaan"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="contoh">Isi contoh (lab PLC)</button>
+          <button type="reset" class="btn">Kosongkan</button>
+          <span class="progress" id="progress">0/6 terjawab</span>
+        </div>
+        <noscript>
+          <p class="note">Halaman ini butuh JavaScript untuk menghitung rekomendasi. Semua logika berjalan lokal di browser, tanpa jaringan.</p>
+        </noscript>
+      </form>
+
+      <section class="panel hasil" id="hasil" aria-label="Hasil rekomendasi">
+        <div class="empty">
+          <strong><span class="prompt">$</span> menunggu jawaban</strong>
+          Jawab 6 pertanyaan di formulir. Rekomendasi broker, jaringan, pola, peringatan, dan diagram muncul otomatis di sini.
+        </div>
+      </section>
+    </div>
+
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+    <section class="section tabel-section" aria-labelledby="judul-tabel">
+      <h2 id="judul-tabel">Enam jalur jaringan sekilas</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Bandingkan sebelum memilih. Rincian, risiko, dan resep topologi ada di <a href="03-jaringan-akses.md">03-jaringan-akses.md</a>.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Jalur</th>
+              <th scope="col">Kapan cocok</th>
+              <th scope="col">Kunci aman</th>
+              <th scope="col">Catatan ESP8266/ESP32</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LAN saja</td>
+              <td>Satu lokasi, perangkat dekat WiFi</td>
+              <td>Autentikasi Mosquitto; jangan buka port ke internet</td>
+              <td>Langsung MQTT ke alamat IP lokal</td>
+            </tr>
+            <tr>
+              <td>Broker cloud keluar lewat TLS</td>
+              <td>Dipantau dari luar, perangkat sedikit–sedang</td>
+              <td>TLS + akun atau sertifikat per perangkat</td>
+              <td>Koneksi keluar; tembus CGNAT; ESP8266 perlu dicek RAM-nya untuk TLS</td>
+            </tr>
+            <tr>
+              <td>Tailscale</td>
+              <td>Broker lokal ingin diakses dari luar</td>
+              <td>Login akun + ACL; terenkripsi</td>
+              <td>Dipasang di PC/Raspberry Pi, bukan di ESP</td>
+            </tr>
+            <tr>
+              <td>Cloudflare Tunnel</td>
+              <td>Dasbor lokal atau MQTT lewat WebSocket</td>
+              <td>Cloudflare Access wajib aktif</td>
+              <td>cloudflared dipasang di PC/Raspberry Pi, bukan di ESP</td>
+            </tr>
+            <tr>
+              <td>LoRa</td>
+              <td>Titik jauh dari WiFi</td>
+              <td>Lewat gateway; data kecil dan jarang</td>
+              <td>Perlu modul LoRa; pita AS923-2 di Indonesia</td>
+            </tr>
+            <tr>
+              <td>ESP-NOW</td>
+              <td>Node berdekatan, hemat daya, tanpa router</td>
+              <td>Pasangkan node; tetap lewat gateway ke broker</td>
+              <td>Didukung ESP8266 dan ESP32; bukan pengganti broker</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="judul-sumber">
+      <h2 id="judul-sumber">Sumber dan bacaan lanjut</h2>
+      <ul class="sumber-list">
+        <li><strong>Broker &amp; anggaran:</strong> <a href="02-broker.md">02-broker.md</a> — harga, kuota, dan batas paket gratis (dicek 2026-12). Halaman ini sengaja tidak mengulang angkanya.</li>
+        <li><strong>Jaringan &amp; akses:</strong> <a href="03-jaringan-akses.md">03-jaringan-akses.md</a> — LAN, cloud, Tailscale, Cloudflare Tunnel, LoRa, ESP-NOW, CGNAT.</li>
+        <li><strong>Ide &amp; kasus:</strong> <a href="04-ide-kreatif.md">04-ide-kreatif.md</a> · <a href="05-kombinasi-kasus.md">05-kombinasi-kasus.md</a> · <a href="../ensiklopedia-esp8266/13-ide-proyek.md">40 ide proyek</a>.</li>
+        <li><strong>Teori:</strong> <a href="../riset-iot-lengkap/03-konektivitas.md">03 Konektivitas</a> · <a href="../riset-iot-lengkap/04-protokol.md">04 Protokol</a> · <a href="../riset-iot-lengkap/05-platform-data-analitik.md">05 Platform</a> · <a href="../riset-iot-lengkap/06-keamanan-standar-regulasi.md">06 Keamanan</a>.</li>
+        <li><strong>PLC CP1E:</strong> <a href="../iot-cp1e-e20-esp32/README.md">jembatan I/O optocoupler + ESP32</a>.</li>
+        <li><strong>Halaman resmi:</strong> <a href="https://mosquitto.org/">mosquitto.org</a> · <a href="https://tailscale.com/kb/">Tailscale docs</a> · <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/">Cloudflare Tunnel docs</a> · <a href="https://mqtt.org/">mqtt.org</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">Pemilih Racikan IoT · offline · untuk guru SMK elektronika/mekatronika · halaman ini memilih racikan, tidak menguji perangkat Anda.</div>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const PERTANYAAN = [
+      {
+        id: 'lokasi',
+        judul: 'Di mana hasilnya dipantau?',
+        petunjuk: 'Pilih tempat dasbor atau HP yang melihat data.',
+        opsi: [
+          { nilai: 'lokal', label: 'Satu lokasi', ket: 'Lab, rumah, atau bengkel yang sama dengan perangkat dan brokernya.' },
+          { nilai: 'luar', label: 'Dari luar', ket: 'HP atau laptop di tempat lain, lewat internet seluler atau WiFi lain.' }
+        ]
+      },
+      {
+        id: 'jumlah',
+        judul: 'Berapa perangkat yang akan terhubung?',
+        petunjuk: 'Hitung ESP8266/ESP32 dan gateway yang aktif bersamaan.',
+        opsi: [
+          { nilai: 'kecil', label: '1–3 perangkat', ket: 'Uji coba atau satu meja praktik.' },
+          { nilai: 'sedang', label: '4–10 perangkat', ket: 'Satu bengkel atau beberapa ruang.' },
+          { nilai: 'besar', label: 'Lebih dari 10 perangkat', ket: 'Satu kelas penuh, banyak siswa, atau banyak titik sensor.' }
+        ]
+      },
+      {
+        id: 'biaya',
+        judul: 'Bagaimana anggaran bulanan layanannya?',
+        petunjuk: 'Harga dan kuota tidak dicantumkan di sini; angkanya ada di 02-broker.md.',
+        opsi: [
+          { nilai: 'nol', label: 'Hanya yang gratis', ket: 'Pakai PC/Raspberry Pi sendiri, Mosquitto, dan layanan tanpa langganan.' },
+          { nilai: 'kecil', label: 'Ada anggaran kecil', ket: 'Cukup untuk satu layanan terkelola ringan bila perlu.' },
+          { nilai: 'bebas', label: 'Ada anggaran tetap', ket: 'Sekolah punya anggaran untuk layanan berbayar dengan dukungan.' }
+        ]
+      },
+      {
+        id: 'daya',
+        judul: 'Catu daya perangkat di lapangan?',
+        petunjuk: 'Pilih yang paling mewakili titik sensor utama.',
+        opsi: [
+          { nilai: 'listrik', label: 'Listrik / adaptor', ket: 'Menyala terus dan ada colokan.' },
+          { nilai: 'baterai', label: 'Baterai / panel surya', ket: 'Titik tanpa colokan; harus hemat daya.' }
+        ]
+      },
+      {
+        id: 'jarak',
+        judul: 'Seberapa jauh perangkat dari WiFi?',
+        petunjuk: 'Ukur di titik pemasangan, bukan di meja.',
+        opsi: [
+          { nilai: 'dekat', label: 'Dekat (satu ruangan)', ket: 'Sinyal WiFi kuat dan stabil.' },
+          { nilai: 'sedang', label: 'Agak jauh (beda ruangan/lantai)', ket: 'Masih terjangkau, mungkin perlu antena atau repeater.' },
+          { nilai: 'jauh', label: 'Tidak terjangkau WiFi', ket: 'Lahan, kebun, kandang, atau gedung terpisah.' }
+        ]
+      },
+      {
+        id: 'kendali',
+        judul: 'Perangkat hanya membaca atau ikut mengendalikan?',
+        petunjuk: 'Ini menentukan pola dan peringatan keselamatan.',
+        opsi: [
+          { nilai: 'baca', label: 'Hanya membaca sensor', ket: 'Monitoring dan alarm.' },
+          { nilai: 'kendali', label: 'Ikut mengendalikan beban', ket: 'Relay, pompa, atau lampu; wajib punya umpan balik dan STOP lokal.' },
+          { nilai: 'plc', label: 'Terhubung PLC CP1E (ada PLC)', ket: 'Lewat jembatan I/O optocoupler + ESP32; PLC tetap lokal, tidak pernah ke internet.' }
+        ]
+      }
+    ];
+
+    const NILAI_LABEL = {};
+    PERTANYAAN.forEach((q) => {
+      NILAI_LABEL[q.id] = {};
+      q.opsi.forEach((o) => { NILAI_LABEL[q.id][o.nilai] = o.label; });
+    });
+
+    const POLA = {
+      P1: { nama: 'Telemetri', arti: 'Kirim data sensor berkala ke broker.' },
+      P2: { nama: 'Perintah + umpan balik', arti: 'Perintah kendali dibalas status nyata yang dibaca balik.' },
+      P3: { nama: 'Bayangan perangkat (retained)', arti: 'Keadaan terakhir disimpan broker, langsung terbaca setelah reconnect.' },
+      P4: { nama: 'Tahu perangkat mati (LWT)', arti: 'Last Will and Testament: broker menandai perangkat mati mendadak.' },
+      P5: { nama: 'Aturan dan alarm', arti: 'Ambang batas di Node-RED/broker memicu notifikasi.' },
+      P6: { nama: 'Simpan dulu, kirim nanti', arti: 'Store-and-forward: simpan bacaan saat koneksi putus, kirim saat tersambung lagi.' },
+      P7: { nama: 'Gateway / jembatan', arti: 'Satu perangkat menerjemahkan jalur lapangan ke MQTT.' },
+      P8: { nama: 'Pintar di tempat (edge AI)', arti: 'Suara, getaran, atau gambar diolah di perangkat; yang dikirim hanya kesimpulannya.' },
+      P9: { nama: 'Tidur-bangun baterai', arti: 'Bangun sebentar, baca, kirim, lalu tidur dalam.' },
+      P10: { nama: 'Kembaran digital (digital twin)', arti: 'Bandingkan keadaan yang seharusnya (model) dengan yang terukur.' },
+      P11: { nama: 'Kawanan tanpa router', arti: 'Node saling bicara langsung (ESP-NOW) tanpa WiFi router.' },
+      P12: { nama: 'Manusia dalam lingkaran', arti: 'Notifikasi atau tombol konfirmasi untuk manusia, bukan hanya dasbor.' }
+    };
+
+    function pilihBroker(j) {
+      if (j.lokasi === 'lokal' || j.kendali === 'plc') {
+        const alasan = [];
+        if (j.kendali === 'plc') {
+          alasan.push('Data PLC hanya keluar lewat jembatan I/O optocoupler + ESP32 ke Mosquitto di PC/Raspberry Pi; PLC tidak pernah tersambung ke internet.');
+        }
+        if (j.lokasi === 'lokal') {
+          alasan.push('Broker satu jaringan dengan perangkat: tanpa langganan, tanpa port dibuka, dan dasbor tetap hidup saat internet mati.');
+        }
+        if (j.lokasi === 'luar') {
+          alasan.push('Data tetap di jaringan lokal; akses dari luar lewat Tailscale atau Cloudflare Tunnel di PC/Raspberry Pi, bukan dengan membuka PLC atau perangkat ke internet.');
+        }
+        if (j.jumlah === 'besar') {
+          alasan.push('Perangkat banyak lebih terkendali dengan Mosquitto sendiri daripada berebut batas paket gratis cloud.');
+        }
+        return {
+          nama: 'Mosquitto lokal di PC / Raspberry Pi',
+          jenis: 'lokal',
+          ringkas: 'Broker di jaringan sendiri. ESP, Node-RED, dan dasbor terhubung ke alamat IP lokal.',
+          alasan,
+          rujukan: 'Cara pasang, autentikasi, dan batas layanannya ada di 02-broker.md (bagian pasang sendiri).'
+        };
+      }
+      if (j.biaya === 'bebas') {
+        return {
+          nama: 'Broker cloud berbayar (TLS)',
+          jenis: 'berbayar',
+          ringkas: 'Broker terkelola di cloud dengan koneksi keluar ber-TLS. Dipantau dari mana saja tanpa membuka port.',
+          alasan: [
+            'Ada anggaran tetap: broker terkelola mengurangi pekerjaan merawat server dan memberi dukungan saat bermasalah.',
+            'Perangkat cukup membuka koneksi keluar ber-TLS; tidak perlu IP publik atau port forwarding.',
+            'Bandingkan paket, batas, dan dukungannya di 02-broker.md sebelum memesan.'
+          ],
+          rujukan: 'Perbandingan broker berbayar ada di 02-broker.md (dicek 2026-12).'
+        };
+      }
+      if (j.jumlah === 'besar') {
+        return {
+          nama: 'Mosquitto lokal + Tailscale / Cloudflare Tunnel',
+          jenis: 'lokal',
+          ringkas: 'Broker tetap di PC/Raspberry Pi; akses dari luar masuk lewat Tailscale atau Cloudflare Tunnel yang terautentikasi.',
+          alasan: [
+            'Perangkat banyak dan anggaran terbatas: broker sendiri menghindari batas paket gratis cloud.',
+            'Akses dari luar tetap terenkripsi dan berautentikasi karena lewat Tailscale atau Cloudflare Access.',
+            'Batas paket gratis layanan tunnel bisa berubah; cek 02-broker.md dan halaman resminya.'
+          ],
+          rujukan: 'Pilihan broker dan layanan gratis: 02-broker.md; perbandingan tunnel: 03-jaringan-akses.md.'
+        };
+      }
+      return {
+        nama: 'Broker cloud paket gratis (TLS)',
+        jenis: 'gratis',
+        ringkas: 'Broker cloud dengan paket gratis, diakses lewat koneksi keluar ber-TLS.',
+        alasan: [
+          'Perangkat sedikit dan tanpa anggaran: paket gratis cloud cukup untuk mulai, tanpa merawat server sendiri.',
+          'Koneksi keluar ber-TLS menembus CGNAT dan WiFi sekolah tanpa IP publik atau port forwarding.',
+          'Batas paket gratis bisa berubah; cek angka terbarunya di 02-broker.md sebelum dipakai serius.'
+        ],
+        rujukan: 'Daftar broker paket gratis, batas, dan jebakannya ada di 02-broker.md (dicek 2026-12).'
+      };
+    }
+
+    function pilihJaringan(j, broker) {
+      const out = [];
+      const jauh = j.jarak === 'jauh';
+
+      if (jauh) {
+        out.push({
+          nama: 'LoRa',
+          inti: true,
+          peran: 'jalur lapangan',
+          alasan: 'Jarak jauh dari WiFi: titik sensor mengirim data kecil ke gateway LoRa (ESP32) yang ada di dekat WiFi. Gateway lalu meneruskan ke broker.',
+          catatan: j.kendali === 'plc'
+            ? 'LoRa hanya membawa status baca dari jembatan I/O; perintah kendali PLC tidak lewat LoRa.'
+            : 'LoRa lambat dan tidak cocok untuk kendali kritis; pasang logika aman di perangkat.'
+        });
+        out.push({
+          nama: 'ESP-NOW',
+          inti: false,
+          peran: 'alternatif jalur lapangan',
+          alasan: 'Bila titik-titik saling berdekatan, ESP-NOW bisa menghubungkan node tanpa router; tetap perlu gateway untuk meneruskan ke broker.',
+          catatan: null
+        });
+      } else if (j.daya === 'baterai' && j.kendali !== 'plc') {
+        out.push({
+          nama: 'ESP-NOW',
+          inti: true,
+          peran: 'jalur lapangan hemat daya',
+          alasan: 'Node baterai bangun sebentar, mengirim ke gateway ESP32 berlistrik lewat ESP-NOW, lalu tidur lagi. Gateway yang meneruskan ke broker lewat WiFi.',
+          catatan: null
+        });
+      }
+
+      if (j.lokasi === 'lokal') {
+        out.push({
+          nama: 'LAN saja',
+          inti: true,
+          peran: out.length ? 'jalur gateway ke broker' : 'jalur utama',
+          alasan: 'Perangkat dan broker Mosquitto ada di jaringan lokal yang sama (PC/Raspberry Pi). Tidak ada port yang dibuka ke internet.',
+          catatan: j.kendali === 'plc'
+            ? 'Broker menerima data dari jembatan I/O; PLC sendiri tetap hanya tersambung ke jembatan lewat optocoupler.'
+            : 'WiFi sekolah bisa memakai client isolation; minta SSID/VLAN khusus agar ESP bisa menghubungi broker.'
+        });
+      } else if (broker.jenis === 'lokal') {
+        out.push({
+          nama: 'Tailscale',
+          inti: true,
+          peran: 'jalur utama dari luar',
+          alasan: 'Pasang Tailscale di PC/Raspberry Pi yang menjalankan Mosquitto. HP/laptop guru masuk dengan akunnya sendiri; lalu lintas terenkripsi dan terautentikasi. ESP8266/ESP32 tidak bisa menjalankan Tailscale — perangkat tetap bicara ke broker lokal.',
+          catatan: 'Tailscale dipasang di PC/Raspberry Pi, bukan di ESP8266.'
+        });
+        out.push({
+          nama: 'Cloudflare Tunnel',
+          inti: false,
+          peran: 'alternatif',
+          alasan: 'Pasang cloudflared di PC/Raspberry Pi untuk meneruskan dasbor (dan MQTT lewat WebSocket) ke internet, lalu lindungi dengan Cloudflare Access. ESP8266 tidak bisa menjalankan cloudflared.',
+          catatan: 'Wajib pasang Access/login; jangan buka tunnel tanpa autentikasi.'
+        });
+      } else {
+        out.push({
+          nama: 'Broker cloud keluar lewat TLS',
+          inti: true,
+          peran: out.length ? 'jalur gateway ke broker' : 'jalur utama',
+          alasan: 'Perangkat membuka koneksi KELUAR ke broker cloud memakai TLS; tidak perlu IP publik atau port forwarding. Dasbor/HP masuk ke broker yang sama dengan TLS + autentikasi.',
+          catatan: j.kendali === 'plc'
+            ? 'Hanya untuk memantau; PLC tetap lokal.'
+            : 'Aktifkan autentikasi per perangkat dan jangan memakai broker uji publik.'
+        });
+      }
+      if (j.lokasi === 'luar') {
+        out.push({
+          nama: 'Mosquitto lokal + bridge',
+          inti: false,
+          peran: 'data keluar satu koneksi',
+          alasan: 'Perangkat bicara ke Mosquitto di tempat, lalu Mosquitto membuka satu koneksi keluar ber-TLS ke broker cloud. Bengkel tetap jalan saat internet putus, dan ESP tidak terbebani TLS.',
+          catatan: j.kendali === 'plc'
+            ? 'Atur bridge satu arah (out): hanya data keluar, perintah dari internet tidak pernah masuk.'
+            : 'Teruskan hanya topik yang perlu dilihat dari luar.'
+        });
+      }
+      return out;
+    }
+
+    function pilihPola(j) {
+      const p = [];
+      const tambah = (kode, alasan) => p.push({ kode, nama: POLA[kode].nama, alasan });
+
+      tambah('P1', j.kendali === 'plc'
+        ? 'Status terminal PLC dan sensor dikirim berkala ke broker sebagai telemetri.'
+        : 'Sensor mengirim data berkala ke broker; pilih interval yang tidak membanjiri jaringan.');
+      tambah('P4', (j.daya === 'baterai' || j.jarak === 'jauh')
+        ? 'LWT hanya untuk gateway yang selalu tersambung. Node yang tidur atau memakai LoRa cukup mengirim kabar rutin; curigai yang terlambat.'
+        : 'Last Will and Testament (LWT): broker menandai perangkat offline bila koneksi putus mendadak.');
+      tambah('P5', 'Aturan ambang batas di Node-RED/broker memicu alarm; jangan hanya mengandalkan mata di dasbor.');
+
+      if (j.kendali === 'kendali' || j.kendali === 'plc') {
+        if (j.kendali === 'kendali') {
+          tambah('P2', 'Perintah dari dasbor harus dibalas status nyata (umpan balik sensor/beban), bukan sekadar "sudah dikirim".'
+            + (j.daya === 'baterai' ? ' Node yang sedang tidur baru menerima perintah saat bangun, jadi jangan pakai untuk beban yang harus cepat bereaksi.' : ''));
+        } else if (j.lokasi === 'lokal' && j.jarak !== 'jauh') {
+          tambah('P2', 'Hanya dari operator di tempat, lewat jembatan I/O, dan dibalas status nyata dari PLC. PLC tetap yang memutuskan.');
+        }
+        tambah('P3', 'Status perangkat disimpan retained; setelah reboot/reconnect dasbor langsung tahu keadaan terakhir.');
+      }
+      if (j.daya === 'baterai' || j.jarak === 'jauh') {
+        tambah('P6', 'Simpan bacaan saat koneksi putus atau saat bangun dari tidur, lalu kirim sekaligus saat tersambung.');
+      }
+      if (j.jarak === 'jauh' || j.kendali === 'plc') {
+        tambah('P7', j.kendali === 'plc'
+          ? 'Jembatan I/O optocoupler + ESP32 adalah gateway antara PLC dan MQTT; PLC tidak pernah bicara langsung ke jaringan.'
+          : 'Gateway LoRa/ESP-NOW mengumpulkan data lapangan lalu meneruskannya ke broker MQTT.');
+      }
+      if (j.daya === 'baterai') {
+        tambah('P9', 'Mode tidur dalam (deep sleep): bangun-baca-kirim-tidur. Hitung masa pakai dari arus rata-rata dan lonjakan saat mengirim.');
+      }
+      if (j.kendali === 'plc') {
+        tambah('P10', 'Opsional: bandingkan waktu siklus yang seharusnya dengan yang terukur. Selisih yang membesar berarti mesin perlu diperiksa.');
+      }
+      if (j.jarak === 'jauh' || (j.daya === 'baterai' && j.kendali !== 'plc')) {
+        tambah('P11', 'Kawanan tanpa router: node saling bicara lewat ESP-NOW (atau ke gateway LoRa) tanpa harus masuk WiFi dulu.');
+      }
+      if (j.lokasi === 'luar' || j.jarak === 'jauh') {
+        tambah('P12', 'Manusia tetap di lingkaran: kirim notifikasi (mis. bot Telegram/WhatsApp) atau tombol konfirmasi untuk guru/petugas, jangan biarkan alarm hanya di dasbor.');
+      }
+      p.sort((a, b) => Number(a.kode.slice(1)) - Number(b.kode.slice(1)));
+      return p;
+    }
+
+    function buatAlasan(j, broker) {
+      const a = [];
+      if (j.lokasi === 'lokal') {
+        a.push('Semua di satu lokasi: broker Mosquitto lokal di PC/Raspberry Pi cukup. Tidak ada port yang dibuka ke internet, dan dasbor tetap hidup saat internet putus.');
+      } else if (broker.jenis === 'lokal') {
+        a.push('Dipantau dari luar, tetapi data tetap di tempat: Mosquitto lokal ditambah Tailscale atau Cloudflare Tunnel di PC/Raspberry Pi. Hanya akun yang diizinkan yang bisa masuk.');
+      } else {
+        a.push('Dipantau dari luar: perangkat membuka koneksi keluar ber-TLS ke broker cloud, jadi tidak butuh IP publik, port forwarding, atau membobol CGNAT.');
+      }
+      if (j.jumlah === 'besar') {
+        a.push('Perangkat lebih dari sepuluh: siapkan penamaan topik, autentikasi per perangkat, dan pemantauan LWT. Bandingkan batas paket di 02-broker.md sebelum memilih cloud.');
+      } else {
+        a.push('Jumlah perangkat masih sedikit, jadi satu broker sederhana dan satu jalur jaringan sudah cukup.');
+      }
+      if (j.daya === 'baterai') {
+        a.push('Baterai: node bangun sebentar, kirim, lalu tidur (P9). ESP-NOW atau LoRa dipakai untuk menghemat energi WiFi; gateway berlistrik yang meneruskan ke broker.');
+      } else {
+        a.push('Ada listrik terus: perangkat boleh terhubung WiFi dan memakai MQTT keep-alive biasa tanpa mengkhawatirkan tidur.');
+      }
+      if (j.jarak === 'jauh') {
+        a.push('Jauh dari WiFi: data lapangan lewat LoRa ke gateway di dekat WiFi. Gateway yang berbicara ke broker; delay lebih besar, jadi bukan untuk kendali kritis.');
+      } else if (j.jarak === 'sedang') {
+        a.push('Jarak sedang: cek kekuatan sinyal di titik pemasangan. Bila putus-putus, tambah antena/repeater atau pindah ke LoRa/ESP-NOW.');
+      } else {
+        a.push('Jarak dekat: WiFi langsung sudah memadai.');
+      }
+      if (j.kendali === 'plc') {
+        a.push('Ada PLC: PLC tetap lokal lewat jembatan I/O optocoupler + ESP32. STOP lokal selalu menang; dari luar hanya memantau.');
+      } else if (j.kendali === 'kendali') {
+        a.push('Ikut mengendalikan beban: pakai pola perintah + umpan balik (P2) dan status retained (P3), plus STOP lokal. Jangan mengandalkan jaringan untuk keselamatan.');
+      } else {
+        a.push('Hanya membaca: pola telemetri (P1); tambahkan alarm (P5) dan deteksi perangkat mati (P4) agar data tidak menyesatkan.');
+      }
+      if (j.lokasi === 'luar' && j.kendali === 'kendali') {
+        a.push('Kendali dari luar wajib TLS + autentikasi; batasi perintah ke fungsi non-kritis dan sediakan mode aman saat koneksi putus.');
+      }
+      return a;
+    }
+
+    function buatPeringatan(j, broker, jaringan) {
+      const w = [];
+      w.push('Jangan pakai broker uji publik gratis (test.mosquitto.org, broker.hivemq.com, broker.emqx.io) untuk data nyata: semua orang bisa membaca dan menulis. Hanya untuk uji sekali jalan.');
+      w.push('Aktifkan autentikasi, ganti kredensial bawaan, dan beri satu akun/sertifikat per perangkat. Jangan pakai satu password untuk semua.');
+
+      if (j.lokasi === 'luar') {
+        w.push('Akses dari luar wajib TLS + autentikasi (password kuat atau sertifikat per perangkat). Jangan membuka port MQTT mentah atau port forwarding ke perangkat.');
+      }
+      if (j.kendali === 'kendali') {
+        w.push('Kendali beban: sediakan saklar/STOP lokal yang memutus beban tanpa menunggu jaringan. IoT bukan pengaman; perintah dasbor harus punya umpan balik status dan batas waktu (gagal = aman).');
+        w.push('Jangan menggerakkan beban 220 V langsung dari pin ESP. Pakai modul relay/SSR, kontaktor, sekering, dan ELCB; perakitan listrik oleh guru/teknisi kompeten.');
+        if (j.lokasi === 'luar') {
+          w.push('Kendali dari luar wajib TLS + autentikasi; batasi ke fungsi non-kritis dan tolak perintah saat koneksi atau umpan balik tidak sehat.');
+        }
+        if (j.jarak === 'jauh') {
+          w.push('Jangan mengandalkan LoRa atau jalur jauh untuk kendali keselamatan: latensi dan putus link harus berujung aman (beban mati).');
+        }
+      }
+      if (j.kendali === 'plc') {
+        w.push('PLC CP1E-E20SDR-A jangan pernah dibuka ke internet: tanpa port forwarding, tanpa akses langsung dari luar. PLC hanya punya USB programming; IoT lewat jembatan I/O optocoupler + ESP32.');
+        w.push('STOP lokal selalu menang. Tombol STOP NC di panel harus memutus kendali IoT dan diuji sebelum dasbor dihubungkan.');
+        w.push('Jaga isolasi: GND ESP32 tidak boleh tersambung ke 0 V atau rangka PLC; COM3 khusus jembatan; rakit 220 V hanya saat PLC padam oleh guru/teknisi.');
+        if (j.lokasi === 'luar') {
+          w.push('Dari luar untuk PLC hanya boleh MEMANTAU. Jangan mengirim perintah kendali PLC lewat internet; perintah dikerjakan operator di tempat.');
+        }
+      }
+      if (j.daya === 'baterai') {
+        w.push('Baterai: hitung konsumsi rata-rata dan lonjakan saat mengirim; pakai regulator sesuai sel, proteksi pengosongan berlebih, dan kotak tahan cuaca. Jangan jadikan baterai penopang fungsi keselamatan.');
+      }
+      if (j.jarak === 'jauh') {
+        w.push('LoRa di Indonesia memakai pita AS923-2: ikuti batas daya pancar dan duty cycle (lihat riset bagian 06). Pasang antena sesuai frekuensi; jangan menambah penguat tanpa izin.');
+      }
+      if (j.lokasi === 'lokal' && j.kendali !== 'plc') {
+        w.push('WiFi sekolah kadang memakai client isolation (perangkat tidak bisa saling melihat). Minta SSID/VLAN khusus dan pastikan ESP bisa menghubungi IP Mosquitto.');
+      }
+      if (j.jumlah === 'besar') {
+        w.push('Perangkat banyak: pakai penamaan topik yang rapi (mis. sekolah/kelasX/esp01/status), pantau LWT, dan siapkan cara mendaftarkan kredensial satu per satu.');
+      }
+      if (j.lokasi === 'luar' && j.kendali === 'baca') {
+        w.push('Meski hanya membaca, akses dari luar tetap lewat TLS + autentikasi; batasi siapa yang memegang akun dasbor.');
+      }
+      if (jaringan.some((n) => n.nama === 'Tailscale' || n.nama === 'Cloudflare Tunnel')) {
+        w.push('Tailscale dan cloudflared dipasang di PC/Raspberry Pi, bukan di ESP8266/ESP32 — keduanya tidak bisa menjalankan aplikasi itu. ESP tetap bicara MQTT ke Mosquitto lokal.');
+      }
+      if (j.lokasi === 'luar' && broker.jenis !== 'lokal') {
+        w.push('ESP8266 punya RAM terbatas untuk TLS. Uji koneksi TLS ke broker cloud lebih dulu, atau pakai ESP32 bila memori mepet.');
+      }
+      return w;
+    }
+
+    function rekomendasi(j) {
+      const jawaban = {
+        lokasi: j.lokasi,
+        jumlah: j.jumlah,
+        biaya: j.biaya,
+        daya: j.daya,
+        jarak: j.jarak,
+        kendali: j.kendali
+      };
+      const broker = pilihBroker(jawaban);
+      const jaringan = pilihJaringan(jawaban, broker);
+      const pola = pilihPola(jawaban);
+      const alasan = buatAlasan(jawaban, broker);
+      const peringatan = buatPeringatan(jawaban, broker, jaringan);
+      return { jawaban, broker, jaringan, pola, alasan, peringatan };
+    }
+
+    function dataDiagram(j, broker) {
+      const nodes = [];
+      const edges = [];
+      const push = (judul, sub, warna) => nodes.push({ judul, sub, warna });
+      const link = (label, aman) => edges.push({ label, aman: !!aman });
+
+      if (j.kendali === 'plc') {
+        push('PLC CP1E-E20SDR-A', 'hanya USB · STOP lokal', 'purple');
+        push('Jembatan I/O + ESP32', 'optocoupler · terisolasi', 'green');
+        link('I/O');
+      } else {
+        push(
+          'ESP8266 / ESP32',
+          j.daya === 'baterai' ? 'node baterai' : (j.kendali === 'kendali' ? 'sensor + relay' : 'sensor'),
+          'cyan'
+        );
+      }
+
+      let adaGateway = false;
+      if (j.jarak === 'jauh') {
+        link('LoRa');
+        push('Gateway LoRa', 'ESP32 di dekat WiFi', 'green');
+        adaGateway = true;
+      } else if (j.daya === 'baterai' && j.kendali !== 'plc') {
+        link('ESP-NOW');
+        push('Gateway ESP32', 'berlistrik · penerus', 'green');
+        adaGateway = true;
+      }
+
+      if (broker.jenis === 'lokal') {
+        link(adaGateway ? 'WiFi' : 'WiFi / LAN');
+        push('Mosquitto lokal', 'PC / Raspberry Pi', 'cyan');
+        if (j.lokasi === 'lokal') {
+          link('LAN');
+          push('Node-RED / Dasbor', 'pantau di tempat', 'green');
+        } else {
+          link('lokal');
+          push('Tunnel PC/RPi', 'Tailscale / Cloudflare', 'purple');
+          link('TLS + auth', true);
+          push(
+            j.kendali === 'plc' ? 'HP guru (pantau)' : 'HP dari luar',
+            j.kendali === 'plc' ? 'hanya lihat status' : 'terautentikasi',
+            'cyan'
+          );
+        }
+      } else {
+        link('TLS', true);
+        push('Broker cloud', broker.jenis === 'berbayar' ? 'berbayar · TLS' : 'paket gratis · TLS', 'purple');
+        link('TLS', true);
+        push('HP dari luar', 'TLS + autentikasi', 'cyan');
+      }
+      return { nodes, edges };
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function alurTeks(hasil) {
+      const d = dataDiagram(hasil.jawaban, hasil.broker);
+      let s = d.nodes[0].judul;
+      d.edges.forEach((e, i) => { s += ' —[' + e.label + ']→ ' + d.nodes[i + 1].judul; });
+      return s;
+    }
+
+    function buatDiagram(hasil) {
+      const d = dataDiagram(hasil.jawaban, hasil.broker);
+      const bw = 132;
+      const bh = 58;
+      const gap = 38;
+      const m = 16;
+      const top = 20;
+      const H = 112;
+      const cy = top + bh / 2;
+      const n = d.nodes.length;
+      const W = m * 2 + n * bw + (n - 1) * gap;
+      const warna = { cyan: '#22d3ee', green: '#34d399', purple: '#a78bfa' };
+      const xs = d.nodes.map((_, i) => m + i * (bw + gap));
+      const font = "Consolas, 'Courier New', monospace";
+      const alur = alurTeks(hasil);
+
+      let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="diag-judul diag-desc">';
+      svg += '<title id="diag-judul">Diagram racikan IoT</title>';
+      svg += '<desc id="diag-desc">' + esc(alur) + '</desc>';
+      svg += '<defs>';
+      svg += '<marker id="panah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">';
+      svg += '<path class="arrow" d="M0 0 L10 5 L0 10 z" fill="#4b6480"/></marker>';
+      svg += '<marker id="panah-aman" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">';
+      svg += '<path class="arrow" d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker>';
+      svg += '</defs>';
+
+      d.edges.forEach((e, i) => {
+        const x1 = xs[i] + bw;
+        const x2 = xs[i + 1] - 3;
+        const col = e.aman ? '#34d399' : '#4b6480';
+        svg += '<line class="edge-line' + (e.aman ? ' aman' : '') + '" x1="' + x1 + '" y1="' + cy + '" x2="' + x2 + '" y2="' + cy + '" stroke="' + col + '" stroke-width="1.6" marker-end="url(#' + (e.aman ? 'panah-aman' : 'panah') + ')"/>';
+        const mid = xs[i] + bw + gap / 2;
+        svg += '<text class="edge-label" x="' + mid.toFixed(1) + '" y="' + (top + bh + 17) + '" text-anchor="middle" font-family="' + font + '" font-size="10" font-weight="700" fill="' + col + '">' + esc(e.label) + '</text>';
+      });
+
+      d.nodes.forEach((nd, i) => {
+        const x = xs[i];
+        const c = warna[nd.warna] || '#22d3ee';
+        svg += '<rect class="box" x="' + x + '" y="' + top + '" width="' + bw + '" height="' + bh + '" rx="10" fill="#0f1621" stroke="' + c + '" stroke-width="1.5"/>';
+        svg += '<text class="n-title" x="' + (x + bw / 2) + '" y="' + (top + 24) + '" text-anchor="middle" font-family="' + font + '" font-size="11.5" font-weight="700" fill="#e6edf3">' + esc(nd.judul) + '</text>';
+        svg += '<text class="n-sub" x="' + (x + bw / 2) + '" y="' + (top + 42) + '" text-anchor="middle" font-family="' + font + '" font-size="9.6" fill="#9aabc0">' + esc(nd.sub) + '</text>';
+      });
+      svg += '</svg>';
+      return svg;
+    }
+
+    function renderHasil(r) {
+      const j = r.jawaban;
+      const jawab = PERTANYAAN.map((q) =>
+        '<div><dt>' + esc(q.judul) + '</dt><dd>' + esc(NILAI_LABEL[q.id][j[q.id]]) + '</dd></div>'
+      ).join('');
+
+      const jaringanHtml = r.jaringan.map((n) =>
+        '<li class="net-item">' +
+          '<div class="net-top">' +
+            '<span class="net-name">' + esc(n.nama) + '</span>' +
+            '<span class="badge ' + (n.inti ? 'badge-utama' : 'badge-alt') + '">' + (n.inti ? 'disarankan' : 'alternatif') + '</span>' +
+            '<span class="badge">' + esc(n.peran) + '</span>' +
+          '</div>' +
+          '<span class="net-desc">' + esc(n.alasan) + '</span>' +
+          (n.catatan ? '<p class="net-note">' + esc(n.catatan) + '</p>' : '') +
+        '</li>'
+      ).join('');
+
+      const polaHtml = r.pola.map((p) =>
+        '<li class="pola-item">' +
+          '<span class="pola-kode">' + p.kode + '</span>' +
+          '<span class="pola-nama">' + esc(p.nama) + '</span>' +
+          '<span class="pola-alasan">' + esc(p.alasan) + '</span>' +
+        '</li>'
+      ).join('');
+
+      const artiHtml = Object.keys(POLA).map((k) =>
+        '<li><span class="arti-kode">' + k + '</span> ' + esc(POLA[k].nama) + ' — ' + esc(POLA[k].arti) + '</li>'
+      ).join('');
+
+      return '' +
+        '<div class="hasil-head">' +
+          '<div>' +
+            '<p class="kicker">Racikan siap</p>' +
+            '<h2>Broker: ' + esc(r.broker.nama) + '</h2>' +
+          '</div>' +
+          '<button type="button" class="btn btn-ghost no-print" id="cetak">Cetak</button>' +
+        '</div>' +
+        '<div class="card broker-card">' +
+          '<h3>Broker</h3>' +
+          '<div class="broker-name">' + esc(r.broker.nama) + '</div>' +
+          '<p class="broker-detail">' + esc(r.broker.ringkas) + '</p>' +
+          '<ul class="alasan-list">' + r.broker.alasan.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+          '<p class="note">' + esc(r.broker.rujukan) + ' Harga dan kuota: <a href="02-broker.md">02-broker.md</a> (dicek 2026-12).</p>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>Jaringan</h3>' +
+          '<ul class="net-list">' + jaringanHtml + '</ul>' +
+          '<p class="note">Perbandingan lengkap topologi: <a href="03-jaringan-akses.md">03-jaringan-akses.md</a>.</p>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>Diagram racikan</h3>' +
+          '<div class="diagram-wrap">' + buatDiagram(r) + '</div>' +
+          '<p class="diagram-alur"><strong>Alur:</strong> ' + esc(alurTeks(r)) + '</p>' +
+          '<p class="note">Garis menunjukkan aliran data, bukan skema kabel. Label TLS berarti koneksi terenkripsi keluar. Di layar sempit, geser diagram ke samping.</p>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>Kenapa begini</h3>' +
+          '<ul class="alasan-list">' + r.alasan.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>Pola yang dipakai</h3>' +
+          '<ul class="pola-list">' + polaHtml + '</ul>' +
+          '<details class="no-print">' +
+            '<summary>Arti P1–P12</summary>' +
+            '<ul class="arti-list">' + artiHtml + '</ul>' +
+          '</details>' +
+        '</div>' +
+        '<div class="card warn-card">' +
+          '<h3>Peringatan keselamatan</h3>' +
+          '<ul class="warn-list">' + r.peringatan.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+        '</div>' +
+        '<div class="card">' +
+          '<h3>Jawaban Anda</h3>' +
+          '<dl class="jawab-list">' + jawab + '</dl>' +
+          '<p class="note">Harga, kuota, dan batas gratis sengaja tidak ditulis di sini. Cek <a href="02-broker.md">02-broker.md</a> (dicek 2026-12).</p>' +
+          '<p class="note">Cari ide: <a href="04-ide-kreatif.md">04-ide-kreatif.md</a> · <a href="05-kombinasi-kasus.md">05-kombinasi-kasus.md</a> · <a href="../ensiklopedia-esp8266/13-ide-proyek.md">40 ide proyek</a>.</p>' +
+        '</div>';
+    }
+
+    function initUI() {
+      const form = document.getElementById('form');
+      const pert = document.getElementById('pertanyaan');
+      const hasilEl = document.getElementById('hasil');
+      const progress = document.getElementById('progress');
+      const status = document.getElementById('status');
+      const total = PERTANYAAN.length;
+
+      pert.innerHTML = PERTANYAAN.map((q, i) => {
+        const no = String(i + 1).padStart(2, '0');
+        const opsi = q.opsi.map((o) =>
+          '<label class="opt" for="q-' + q.id + '-' + o.nilai + '">' +
+            '<input type="radio" name="' + q.id + '" value="' + o.nilai + '" id="q-' + q.id + '-' + o.nilai + '">' +
+            '<span class="opt-body">' +
+              '<span class="mark" aria-hidden="true"></span>' +
+              '<span class="opt-text">' +
+                '<span class="opt-title">' + esc(o.label) + '</span>' +
+                '<span class="opt-desc">' + esc(o.ket) + '</span>' +
+              '</span>' +
+            '</span>' +
+          '</label>'
+        ).join('');
+        return '<fieldset class="q">' +
+          '<legend><span class="q-no">' + no + '</span>' + esc(q.judul) + '</legend>' +
+          '<p class="q-hint">' + esc(q.petunjuk) + '</p>' +
+          '<div class="opsi">' + opsi + '</div>' +
+        '</fieldset>';
+      }).join('');
+
+      function bacaJawaban() {
+        const fd = new FormData(form);
+        const j = {};
+        let terisi = 0;
+        PERTANYAAN.forEach((q) => {
+          const v = fd.get(q.id);
+          if (v) { j[q.id] = String(v); terisi++; }
+        });
+        return { j, terisi };
+      }
+
+      function render() {
+        const { j, terisi } = bacaJawaban();
+        progress.textContent = terisi + '/' + total + ' terjawab';
+        if (terisi < total) {
+          hasilEl.innerHTML = '<div class="empty"><strong><span class="prompt">$</span> menunggu jawaban</strong>' +
+            'Jawab ' + total + ' pertanyaan di formulir. Rekomendasi broker, jaringan, pola, peringatan, dan diagram muncul otomatis di sini. ' +
+            'Terjawab: ' + terisi + ' dari ' + total + '.</div>';
+          status.textContent = 'Baru ' + terisi + ' dari ' + total + ' pertanyaan terjawab.';
+          return;
+        }
+        const r = rekomendasi(j);
+        hasilEl.innerHTML = renderHasil(r);
+        status.textContent = 'Rekomendasi siap. Broker: ' + r.broker.nama + '. Jaringan: ' +
+          r.jaringan.filter((x) => x.inti).map((x) => x.nama).join(', ') + '.';
+      }
+
+      form.addEventListener('change', render);
+      form.addEventListener('reset', () => setTimeout(render, 0));
+      form.addEventListener('click', (ev) => {
+        const t = ev.target.closest('button');
+        if (t && t.id === 'contoh') {
+          const contoh = { lokasi: 'lokal', jumlah: 'sedang', biaya: 'nol', daya: 'listrik', jarak: 'dekat', kendali: 'plc' };
+          Object.keys(contoh).forEach((k) => {
+            const input = form.querySelector('input[name="' + k + '"][value="' + contoh[k] + '"]');
+            if (input) input.checked = true;
+          });
+          render();
+        }
+      });
+      hasilEl.addEventListener('click', (ev) => {
+        if (ev.target.closest('#cetak')) window.print();
+      });
+
+      render();
+    }
+
+    const API = {
+      PERTANYAAN,
+      POLA,
+      rekomendasi,
+      buatDiagram,
+      dataDiagram,
+      alurTeks,
+      pilihBroker,
+      pilihJaringan,
+      pilihPola,
+      buatAlasan,
+      buatPeringatan
+    };
+    if (typeof window !== 'undefined') window.__PemilihIoT = API;
+    if (typeof document !== 'undefined') initUI();
+  })();
+  </script>
+<script>
+    // Di GitHub Pages, berkas .md tidak dirender. Arahkan ke tampilan GitHub.
+    if (location.hostname.endsWith('.github.io')) {
+      document.addEventListener('click', (ev) => {
+        const a = ev.target.closest('a[href]');
+        if (!a || a.origin !== location.origin || !a.pathname.endsWith('.md')) return;
+        const [, repo, ...sisa] = a.pathname.split('/');
+        ev.preventDefault();
+        location.href = 'https://github.com/' + location.hostname.split('.')[0] + '/' + repo + '/blob/main/' + sisa.join('/') + a.hash;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 # Jobsheet ESP8266 untuk SMK
 
-Bahan ajar berbahasa Indonesia untuk belajar ESP8266 melalui 12 praktikum bertahap, ensiklopedia, riset IoT, dan penerapan IoT industri berbasis PLC Omron.
+Bahan ajar berbahasa Indonesia untuk belajar ESP8266 melalui 12 praktikum bertahap, ensiklopedia, pola dan ide IoT, riset, dan penerapan IoT industri berbasis PLC Omron.
 
 **[Buka portal belajar](https://heaven241122.github.io/jobsheet-esp8266-mqtt/)** · **[Repositori GitHub](https://github.com/Heaven241122/jobsheet-esp8266-mqtt)**
 
@@ -10,6 +10,7 @@ Bahan ajar berbahasa Indonesia untuk belajar ESP8266 melalui 12 praktikum bertah
 
 - **Siswa pemula:** buka [panduan dan urutan belajar](jobsheet-esp8266-smk/README.md), lalu mulai dari **JS05 — Tombol dan LED**.
 - **Guru:** unduh [daftar isi PDF](jobsheet-esp8266-smk/pdf/00-Daftar-Isi.pdf), pilih jobsheet, dan gunakan [ensiklopedia ESP8266](ensiklopedia-esp8266/README.md) sebagai referensi.
+- **Cari ide proyek:** buka [pola dan ide kreatif IoT](pola-ide-iot/README.md), atau jawab 6 pertanyaan di [pemilih racikan](https://heaven241122.github.io/jobsheet-esp8266-mqtt/pola-ide-iot/pemilih.html).
 - **IoT industri PLC:** pelajari [jembatan I/O CP1E–ESP32](iot-cp1e-e20-esp32/README.md) dan [riset IoT PLC Omron](riset-iot-plc-omron/Laporan_IoT_PLC_Omron_Zero_Latency.md) dengan pendampingan guru atau teknisi.
 
 ## Peta repositori
@@ -18,10 +19,12 @@ Bahan ajar berbahasa Indonesia untuk belajar ESP8266 melalui 12 praktikum bertah
 |---|---|
 | [`jobsheet-esp8266-smk/`](jobsheet-esp8266-smk/) | 12 jobsheet dengan tujuan, teori, rangkaian, kode, langkah kerja, pengamatan, pertanyaan, troubleshooting, gambar, dan PDF |
 | [`ensiklopedia-esp8266/`](ensiklopedia-esp8266/README.md) | 14 bab tentang sejarah, perangkat keras, pemrograman, jaringan, daya, troubleshooting, 40 ide proyek, dan 12 contoh kode; tersedia sebagai [PDF](ensiklopedia-esp8266/pdf/Ensiklopedia-ESP8266.pdf) |
+| [`pola-ide-iot/`](pola-ide-iot/README.md) | 12 pola IoT bergambar, perbandingan broker gratis dan berbayar, pilihan jaringan (perlu VPN atau tidak), 30 ide, dan 8 resep; tersedia sebagai [PDF](pola-ide-iot/pdf/Pola-Ide-IoT.pdf) |
 | [`riset-iot-lengkap/`](riset-iot-lengkap/00-README.md) | Sembilan bab riset IoT dan glosarium: arsitektur, hardware, konektivitas, protokol, data, keamanan, karier, firmware, serta operasional |
 | [`iot-cp1e-e20-esp32/`](iot-cp1e-e20-esp32/) | IoT untuk PLC **CP1E-E20SDR-A** melalui jembatan I/O ESP32: [jobsheet](iot-cp1e-e20-esp32/JS-IOT-CP1E-jembatan-io.md), skema, ladder, firmware, flow Node-RED, dan uji latensi |
 | [`riset-iot-plc-omron/`](riset-iot-plc-omron/) | Riset komunikasi dan latensi PLC Omron: [laporan](riset-iot-plc-omron/Laporan_IoT_PLC_Omron_Zero_Latency.md) beserta catatan diskusi dan percobaan di `_catatan/` |
 | [`Jobsheet_ESP8266_MQTT_NodeRED_Tailscale.md`](Jobsheet_ESP8266_MQTT_NodeRED_Tailscale.md) | Praktikum lanjutan ESP8266 + DHT11 → MQTT (Mosquitto) → Node-RED Dashboard dengan akses melalui Tailscale |
+| [`LEMBAR-UJI.md`](LEMBAR-UJI.md) | Lembar centang untuk menguji 12 jobsheet dan jembatan PLC di papan asli |
 | [`docs/`](docs/) | Aset tampilan repositori, termasuk banner SVG |
 
 ## 12 jobsheet ESP8266
@@ -72,6 +75,10 @@ Daftar lengkap juga tersedia di [`jobsheet-esp8266-smk/README.md`](jobsheet-esp8
 Dua belas contoh kode di ensiklopedia **sudah dikompilasi** untuk NodeMCU 1.0 dengan ESP8266 Arduino Core 3.1.2, tetapi **belum diuji pada papan fisik**; catatan ini tercantum pada [bab pemrograman](ensiklopedia-esp8266/07-pemrograman.md).
 
 Firmware ESP32 dan flow Node-RED untuk [jembatan PLC](iot-cp1e-e20-esp32/README.md) **belum dikompilasi maupun diuji di perangkat asli**. Ukur dan isi tabel pengamatannya sendiri.
+
+Ide dan resep di [`pola-ide-iot/`](pola-ide-iot/README.md) masih **rancangan** dan belum dirakit. Harga serta kuota layanannya dibaca Desember 2026.
+
+Hasil uji di papan asli dicatat di [lembar uji](LEMBAR-UJI.md).
 
 ## Unduh paket
 

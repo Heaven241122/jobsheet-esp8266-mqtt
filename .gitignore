@@ -1,2 +1,6 @@
 # catatan kerja internal tim AI
 jobsheet-esp8266-smk/_catatan-tim/
+pola-ide-iot/_catatan/
+
+# pengaturan lokal Claude Code
+.claude/
